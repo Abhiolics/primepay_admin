@@ -127,4 +127,15 @@
   html {
     @apply font-sans;
   }
+  button,
+  a,
+  select,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  input[type="submit"],
+  input[type="button"] {
+    cursor: pointer;
+  }
 }
