@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { adminApi } from '@/lib/api';
+import { adminApi, upiApi } from '@/lib/api';
 import { 
   Table, 
   TableBody, 
@@ -41,7 +41,8 @@ import {
   UserCheck, 
   Wallet, 
   Loader2, 
-  User 
+  User,
+  Copy
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -50,6 +51,13 @@ const fallbackUsers = [
   { id: '6a265cedaa6616b5229e932c', fullName: 'Sandeep Gupta', email: 'sgupta73853@bbdu.ac.in', phoneNumber: '9198140801', balance: 3500, isBlocked: false, isActive: true },
   { id: '6a256d2e6eb9af80615c2e10', fullName: 'Amit Kumar', email: 'amit@gmail.com', phoneNumber: '9198140802', balance: 450, isBlocked: true, isActive: true },
   { id: '6a20e4b6035e8afb971f3597', fullName: 'John Doe', email: 'johndoe@example.com', phoneNumber: '9198140803', balance: 120, isBlocked: false, isActive: false },
+];
+
+const fallbackUpis = [
+  { id: 'u1', upiId: 'sgupta73853@paytm', accountHolderName: 'Sandeep Gupta', userId: '6a265cedaa6616b5229e932c', isPrimary: true },
+  { id: 'u2', upiId: 'amitkumar@okaxis', accountHolderName: 'Amit Kumar', userId: '6a256d2e6eb9af80615c2e10', isPrimary: true },
+  { id: 'u3', upiId: 'amit.k@upi', accountHolderName: 'Amit Kumar', userId: '6a256d2e6eb9af80615c2e10', isPrimary: false },
+  { id: 'u4', upiId: 'johndoe@okicici', accountHolderName: 'John Doe', userId: '6a20e4b6035e8afb971f3597', isPrimary: true },
 ];
 
 export default function UserManagementPage() {
@@ -75,7 +83,35 @@ export default function UserManagementPage() {
     enabled: mounted,
   });
 
+  // Fetch UPIs
+  const { data: upisRes } = useQuery({
+    queryKey: ['admin', 'upis'],
+    queryFn: () => upiApi.getAllUpisAdmin(),
+    enabled: mounted,
+  });
+
   const isLoading = !mounted || isQueryLoading;
+
+  const getUpisList = () => {
+    if (!upisRes) return fallbackUpis;
+    const rData = upisRes.data?.data;
+    if (Array.isArray(rData)) return rData;
+    if (rData && typeof rData === 'object') {
+      for (const key of Object.keys(rData)) {
+        if (Array.isArray((rData as any)[key])) return (rData as any)[key];
+      }
+    }
+    const responseData = upisRes.data;
+    if (Array.isArray(responseData)) return responseData;
+    if (responseData && typeof responseData === 'object') {
+      for (const key of Object.keys(responseData)) {
+        if (Array.isArray((responseData as any)[key])) return (responseData as any)[key];
+      }
+    }
+    return fallbackUpis;
+  };
+
+  const upiList = getUpisList();
 
 
   // Robust list extractor
@@ -209,7 +245,7 @@ export default function UserManagementPage() {
                     <TableHead className="text-slate-400 font-semibold py-3.5">User Profile</TableHead>
                     <TableHead className="text-slate-400 font-semibold py-3.5">Contact</TableHead>
                     <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Wallet Balance</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Status</TableHead>
+                    <TableHead className="text-slate-400 font-semibold py-3.5 text-center">UPI</TableHead>
                     <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Account State</TableHead>
                     <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Actions</TableHead>
                   </TableRow>
@@ -217,6 +253,12 @@ export default function UserManagementPage() {
                 <TableBody>
                   {filteredUsers.map((u: any) => {
                     const userId = u.id || u._id;
+                    const userUpis = upiList.filter((upi: any) => {
+                      const upiUserId = upi.userId?._id || upi.userId?.id || upi.userId;
+                      const upiUserObjId = upi.user?._id || upi.user?.id;
+                      return upiUserId === userId || upiUserObjId === userId;
+                    });
+
                     return (
                       <TableRow key={userId} className="border-slate-850 hover:bg-slate-900/20 transition-colors">
                         <TableCell className="font-medium">
@@ -225,7 +267,14 @@ export default function UserManagementPage() {
                               <User className="h-4 w-4" />
                             </div>
                             <div className="flex flex-col min-w-0">
-                              <span className="text-sm font-semibold text-slate-200 truncate max-w-[150px]">{u.fullName}</span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-sm font-semibold text-slate-200 truncate max-w-[120px]">{u.fullName}</span>
+                                {u.isBlocked && (
+                                  <Badge variant="destructive" className="bg-rose-500/10 text-rose-400 hover:bg-rose-500/10 border border-rose-500/20 text-[9px] px-1 py-0 shrink-0 font-semibold">
+                                    Blocked
+                                  </Badge>
+                                )}
+                              </div>
                               <span className="text-[11px] text-slate-500 mt-0.5 truncate max-w-[150px]">{u.email}</span>
                               <span className="text-[9px] text-slate-600 font-mono mt-0.5 truncate max-w-[150px]">ID: {userId}</span>
                             </div>
@@ -254,14 +303,31 @@ export default function UserManagementPage() {
                           </div>
                         </TableCell>
                         <TableCell className="text-center">
-                          {u.isBlocked ? (
-                            <Badge variant="destructive" className="bg-rose-500/10 text-rose-400 hover:bg-rose-500/10 border border-rose-500/20">
-                              Blocked
-                            </Badge>
+                          {userUpis.length === 0 ? (
+                            <span className="text-slate-600 text-xs italic">No UPI Registered</span>
                           ) : (
-                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/10 border border-emerald-500/20">
-                              Good Standing
-                            </Badge>
+                            <div className="flex flex-col gap-1.5 items-center justify-center">
+                              {userUpis.map((upi: any) => (
+                                <div key={upi._id || upi.id} className="flex items-center gap-1.5 justify-center group/upi font-mono text-xs">
+                                  <span className="text-indigo-400 font-semibold">{upi.upiId}</span>
+                                  {upi.isPrimary && (
+                                    <Badge className="bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/10 border border-emerald-500/20 text-[9px] px-1 py-0 font-bold shrink-0">
+                                      Primary
+                                    </Badge>
+                                  )}
+                                  <button
+                                    onClick={() => {
+                                      navigator.clipboard.writeText(upi.upiId);
+                                      toast.success(`Copied: ${upi.upiId}`);
+                                    }}
+                                    className="p-0.5 rounded text-slate-500 hover:text-indigo-400 hover:bg-slate-800/80 transition-colors opacity-0 group-hover/upi:opacity-100 cursor-pointer"
+                                    title="Copy UPI ID"
+                                  >
+                                    <Copy className="h-3 w-3" />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
                           )}
                         </TableCell>
                         <TableCell className="text-center">

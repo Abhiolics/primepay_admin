@@ -69,7 +69,7 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-slate-300">Email Address</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                  <Mail className="absolute left-3 top-3 h-8 w-4 text-slate-500" />
                   <Input
                     id="email"
                     type="email"
@@ -77,7 +77,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="pl-10 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 focus-visible:ring-indigo-500"
+                    className="pl-10 h-14 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 focus-visible:ring-indigo-500"
                   />
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function LoginPage() {
               <Button 
                 type="submit" 
                 disabled={isLoading || !email} 
-                className="w-full bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
+                className="w-full h-14 bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
               >
                 {isLoading ? (
                   <>
@@ -102,7 +102,7 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <Label htmlFor="otp" className="text-slate-300">OTP Code</Label>
                 <div className="relative">
-                  <KeyRound className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                  <KeyRound className="absolute  h-8 left-3 top-3 h-4 w-4 text-slate-500" />
                   <Input
                     id="otp"
                     type="text"
@@ -111,7 +111,7 @@ export default function LoginPage() {
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
                     required
-                    className="pl-10 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 tracking-widest focus-visible:ring-indigo-500"
+                    className="pl-10 h-14 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 tracking-widest focus-visible:ring-indigo-500"
                   />
                 </div>
               </div>
@@ -121,14 +121,14 @@ export default function LoginPage() {
                   type="button" 
                   variant="outline" 
                   onClick={() => setStep('email')}
-                  className="flex-1 border-slate-800 text-slate-300 hover:bg-slate-850 hover:text-white"
+                  className="flex-1 h-14 border-slate-800 text-slate-300 hover:bg-slate-850 hover:text-white"
                 >
                   Change Email
                 </Button>
                 <Button 
                   type="submit" 
                   disabled={isLoading || otp.length < 4}
-                  className="flex-1 bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
+                  className="flex-1 h-14  bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
                 >
                   {isLoading ? (
                     <>
@@ -144,14 +144,7 @@ export default function LoginPage() {
           )}
         </CardContent>
 
-        <CardFooter className="flex flex-col space-y-4 border-t border-slate-800/60 pt-6 text-center">
-          <div className="text-sm text-slate-400">
-            Don&apos;t have an account?{' '}
-            <Link href="/auth/register" className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
-              Register here
-            </Link>
-          </div>
-        </CardFooter>
+        
       </Card>
     </div>
   );

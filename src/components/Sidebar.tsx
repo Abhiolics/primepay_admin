@@ -14,7 +14,6 @@ import {
   Settings, 
   LogOut,
   Sparkles,
-  ChevronRight,
   Share2,
   Wallet
 } from 'lucide-react';
@@ -101,17 +100,14 @@ export default function Sidebar({ className, activeTab, setActiveTab }: SidebarP
               key={item.key}
               onClick={() => setActiveTab(item.key)}
               className={cn(
-                "w-full group flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer border-none text-left",
+                "w-full group flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer border-none text-left",
                 isActive 
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" 
                   : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
               )}
             >
-              <div className="flex items-center gap-3">
-                <item.icon className={cn("h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:scale-110", isActive ? "text-white" : "text-slate-500 group-hover:text-slate-300")} />
-                <span>{item.title}</span>
-              </div>
-              <ChevronRight className={cn("h-4 w-4 shrink-0 transition-transform duration-200 opacity-0 group-hover:opacity-100", isActive ? "opacity-100 rotate-90 text-white" : "text-slate-500")} />
+              <item.icon className={cn("h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:scale-110", isActive ? "text-white" : "text-slate-500 group-hover:text-slate-300")} />
+              <span>{item.title}</span>
             </button>
           );
         })}
@@ -119,13 +115,7 @@ export default function Sidebar({ className, activeTab, setActiveTab }: SidebarP
 
       {/* Footer / Utility actions */}
       <div className="border-t border-slate-800 p-4 space-y-2">
-        <button
-          onClick={() => setSandboxMode(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 hover:text-emerald-300 transition-all duration-200 cursor-pointer"
-        >
-          <Sparkles className="h-4 w-4" />
-          User Sandbox Mode
-        </button>
+   
 
         <button
           onClick={logout}

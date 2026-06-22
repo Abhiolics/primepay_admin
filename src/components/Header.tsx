@@ -165,40 +165,17 @@ export default function Header() {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Profile Dropdown */}
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            className="flex items-center gap-2 border border-slate-850 bg-slate-900/50 px-3 py-1.5 rounded-md hover:bg-slate-850 text-slate-350 hover:text-white cursor-pointer transition-colors text-xs font-medium"
-          >
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400">
-              <User className="h-4.5 w-4.5" />
-            </div>
-            <span className="max-w-[100px] truncate">
-              {user?.fullName || 'Administrator'}
-            </span>
-          </DropdownMenuTrigger>
-          
-          <DropdownMenuContent align="end" className="w-56 border-slate-800 bg-slate-900 text-white">
-            <DropdownMenuLabel className="text-slate-400 font-normal text-xs px-3 py-2">
-              Signed in as <br />
-              <span className="font-semibold text-slate-200">{user?.email || 'admin@mdpay.info'}</span>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator className="bg-slate-800" />
-            <DropdownMenuItem className="text-slate-300 focus:bg-slate-850 focus:text-white cursor-pointer">
-              Account Profile
-            </DropdownMenuItem>
-            <DropdownMenuItem className="text-slate-300 focus:bg-slate-850 focus:text-white cursor-pointer">
-              System Logs
-            </DropdownMenuItem>
-            <DropdownMenuSeparator className="bg-slate-800" />
-            <DropdownMenuItem 
-              onClick={logout} 
-              className="text-rose-400 focus:bg-rose-500/10 focus:text-rose-400 cursor-pointer font-semibold"
-            >
-              Sign Out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {/* Profile Label */}
+        <div
+          className="flex items-center gap-2 border border-slate-850 bg-slate-900/50 px-3 py-1.5 rounded-md text-slate-350 text-xs font-medium select-none"
+        >
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400">
+            <User className="h-4.5 w-4.5" />
+          </div>
+          <span className="max-w-[100px] truncate">
+            {user?.fullName || 'Administrator'}
+          </span>
+        </div>
       </div>
     </header>
   );
