@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { adminApi, upiApi } from '@/lib/api';
+import { adminApi, upiApi, paymentMethodApi } from '@/lib/api';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -110,6 +110,36 @@ export default function SettingsPage() {
 
   const upiList = getUpisList();
 
+  // Fetch Payment Methods (Admin)
+  const { data: paymentMethodsRes, isLoading: isPaymentMethodsLoading, error: pmError, isError: isPmError } = useQuery({
+    queryKey: ['admin', 'paymentMethods'],
+    queryFn: () => paymentMethodApi.getPaymentMethodsAdmin(),
+    enabled: mounted && activeTab === 'billing',
+  });
+
+  const getPaymentMethodsList = () => {
+    if (!paymentMethodsRes) return [];
+    const rData = paymentMethodsRes.data?.data;
+    if (Array.isArray(rData)) return rData;
+    if (rData && typeof rData === 'object') {
+      for (const key of Object.keys(rData)) {
+        if (Array.isArray((rData as any)[key])) return (rData as any)[key];
+      }
+    }
+    const responseData = paymentMethodsRes.data;
+    if (Array.isArray(responseData)) return responseData;
+    if (responseData && typeof responseData === 'object') {
+      for (const key of Object.keys(responseData)) {
+        if (Array.isArray((responseData as any)[key])) return (responseData as any)[key];
+      }
+    }
+    return [];
+  };
+
+  const paymentMethodsList = getPaymentMethodsList();
+  const upiMethods = paymentMethodsList.filter((pm: any) => pm.type === 'upi');
+  const bankMethods = paymentMethodsList.filter((pm: any) => pm.type === 'bank');
+
   const isLoading = !mounted || isQueryLoading;
 
   const settings = settingsRes?.data?.data || settingsRes?.data || fallbackSettings;
@@ -135,13 +165,44 @@ export default function SettingsPage() {
     onError: (err: any) => toast.error(err.message || 'Failed to update app control settings')
   });
 
-  const paymentMutation = useMutation({
-    mutationFn: (data: any) => adminApi.updatePaymentMethods(data),
+  // Granular Payment Methods mutations
+  const addPaymentMethodMutation = useMutation({
+    mutationFn: (data: any) => paymentMethodApi.addPaymentMethod(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['admin', 'settings'] });
-      toast.success('Deposit payment methods updated');
+      queryClient.invalidateQueries({ queryKey: ['admin', 'paymentMethods'] });
+      toast.success('Payment method added successfully');
+      closePaymentMethodForm();
     },
-    onError: (err: any) => toast.error(err.message || 'Failed to update payment settings')
+    onError: (err: any) => toast.error(err.message || 'Failed to add payment method')
+  });
+
+  const updatePaymentMethodMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: any }) => paymentMethodApi.updatePaymentMethod(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'paymentMethods'] });
+      toast.success('Payment method updated successfully');
+      closePaymentMethodForm();
+    },
+    onError: (err: any) => toast.error(err.message || 'Failed to update payment method')
+  });
+
+  const deletePaymentMethodMutation = useMutation({
+    mutationFn: (id: string) => paymentMethodApi.deletePaymentMethod(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'paymentMethods'] });
+      toast.success('Payment method deleted successfully');
+    },
+    onError: (err: any) => toast.error(err.message || 'Failed to delete payment method')
+  });
+
+  const enablePaymentMethodMutation = useMutation({
+    mutationFn: (data: { type: 'upi' | 'bank'; enabled: boolean | string }) => 
+      paymentMethodApi.enablePaymentMethod(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'paymentMethods'] });
+      toast.success('Payment method status updated');
+    },
+    onError: (err: any) => toast.error(err.message || 'Failed to toggle status')
   });
 
   // Contacts mutations
@@ -190,70 +251,133 @@ export default function SettingsPage() {
   const [uMessage, setUMessage] = useState(settings.updateMessage);
   const [cVersion, setCVersion] = useState(settings.currentVersion);
 
-  // Bank bindings
-  const [bankEnabled, setBankEnabled] = useState(settings.bankAccount?.enabled);
-  const [bHolder, setBHolder] = useState(settings.bankAccount?.accountHolder);
-  const [bName, setBName] = useState(settings.bankAccount?.bankName);
-  const [bNumber, setBNumber] = useState(settings.bankAccount?.accountNumber);
-  const [bIfsc, setBIfsc] = useState(settings.bankAccount?.ifscCode);
+  // Global payment method switches
+  const [upiGlobalEnabled, setUpiGlobalEnabled] = useState(true);
+  const [bankGlobalEnabled, setBankGlobalEnabled] = useState(true);
 
-  // Merchant UPI configurations state
-  const [merchantUpis, setMerchantUpis] = useState<any[]>(settings.upis ?? fallbackSettings.upis ?? []);
-  const [isUpiFormOpen, setIsUpiFormOpen] = useState(false);
-  const [editingUpiIndex, setEditingUpiIndex] = useState<number | null>(null);
-  const [upiIdInput, setUpiIdInput] = useState('');
-  const [payeeNameInput, setPayeeNameInput] = useState('');
-  const [upiEnabledInput, setUpiEnabledInput] = useState(true);
+  // UPI Form states
+  const [isUpiConfigFormOpen, setIsUpiConfigFormOpen] = useState(false);
+  const [editingUpiMethod, setEditingUpiMethod] = useState<any>(null);
+  const [upiPayeeName, setUpiPayeeName] = useState('');
+  const [upiId, setUpiId] = useState('');
+  const [upiEnabled, setUpiEnabled] = useState(true);
+
+  // Bank Form states
+  const [isBankConfigFormOpen, setIsBankConfigFormOpen] = useState(false);
+  const [editingBankMethod, setEditingBankMethod] = useState<any>(null);
+  const [bankAccountHolder, setBankAccountHolder] = useState('');
+  const [bankName, setBankName] = useState('');
+  const [bankAccountNumber, setBankAccountNumber] = useState('');
+  const [bankIfsc, setBankIfsc] = useState('');
+  const [bankEnabledState, setBankEnabledState] = useState(true);
 
   const openUpiAdd = () => {
-    setEditingUpiIndex(null);
-    setUpiIdInput('');
-    setPayeeNameInput('');
-    setUpiEnabledInput(true);
-    setIsUpiFormOpen(true);
+    setEditingUpiMethod(null);
+    setUpiPayeeName('');
+    setUpiId('');
+    setUpiEnabled(true);
+    setIsUpiConfigFormOpen(true);
   };
 
-  const openUpiEdit = (upi: any, index: number) => {
-    setEditingUpiIndex(index);
-    setUpiIdInput(upi.upiId);
-    setPayeeNameInput(upi.payeeName);
-    setUpiEnabledInput(upi.enabled ?? true);
-    setIsUpiFormOpen(true);
+  const openUpiEdit = (pm: any) => {
+    setEditingUpiMethod(pm);
+    setUpiPayeeName(pm.upiPayeeName || pm.payeeName || '');
+    setUpiId(pm.upiId || '');
+    setUpiEnabled(pm.enabled ?? true);
+    setIsUpiConfigFormOpen(true);
   };
 
-  const closeUpiForm = () => {
-    setEditingUpiIndex(null);
-    setUpiIdInput('');
-    setPayeeNameInput('');
-    setUpiEnabledInput(true);
-    setIsUpiFormOpen(false);
+  const closeUpiConfigForm = () => {
+    setEditingUpiMethod(null);
+    setUpiPayeeName('');
+    setUpiId('');
+    setUpiEnabled(true);
+    setIsUpiConfigFormOpen(false);
   };
 
-  const handleUpiSubmitLocal = (e: React.FormEvent) => {
+  const handleUpiSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!upiIdInput || !payeeNameInput) return;
+    if (!upiId || !upiPayeeName) return;
 
-    const newUpi = {
-      upiId: upiIdInput,
-      payeeName: payeeNameInput,
-      enabled: upiEnabledInput
+    const payload = {
+      type: 'upi',
+      upiId,
+      upiPayeeName,
+      enabled: upiEnabled,
     };
 
-    if (editingUpiIndex !== null) {
-      const updated = [...merchantUpis];
-      updated[editingUpiIndex] = newUpi;
-      setMerchantUpis(updated);
+    if (editingUpiMethod) {
+      const pmId = editingUpiMethod._id || editingUpiMethod.id;
+      updatePaymentMethodMutation.mutate({ id: pmId, data: payload });
     } else {
-      setMerchantUpis([...merchantUpis, newUpi]);
+      addPaymentMethodMutation.mutate(payload);
     }
-    closeUpiForm();
-    toast.success(editingUpiIndex !== null ? 'UPI address updated locally' : 'UPI address added locally');
   };
 
-  const deleteMerchantUpi = (index: number) => {
-    const updated = merchantUpis.filter((_, i) => i !== index);
-    setMerchantUpis(updated);
-    toast.success('UPI address removed locally');
+  const openBankAdd = () => {
+    setEditingBankMethod(null);
+    setBankAccountHolder('');
+    setBankName('');
+    setBankAccountNumber('');
+    setBankIfsc('');
+    setBankEnabledState(true);
+    setIsBankConfigFormOpen(true);
+  };
+
+  const openBankEdit = (pm: any) => {
+    setEditingBankMethod(pm);
+    setBankAccountHolder(pm.accountHolderName || pm.accountHolder || '');
+    setBankName(pm.bankName || '');
+    setBankAccountNumber(pm.accountNumber || '');
+    setBankIfsc(pm.ifscCode || pm.ifsc || '');
+    setBankEnabledState(pm.enabled ?? true);
+    setIsBankConfigFormOpen(true);
+  };
+
+  const closeBankConfigForm = () => {
+    setEditingBankMethod(null);
+    setBankAccountHolder('');
+    setBankName('');
+    setBankAccountNumber('');
+    setBankIfsc('');
+    setBankEnabledState(true);
+    setIsBankConfigFormOpen(false);
+  };
+
+  const handleBankSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!bankAccountHolder || !bankName || !bankAccountNumber || !bankIfsc) return;
+
+    const payload = {
+      type: 'bank',
+      accountHolderName: bankAccountHolder,
+      bankName,
+      accountNumber: bankAccountNumber,
+      ifscCode: bankIfsc,
+      enabled: bankEnabledState,
+    };
+
+    if (editingBankMethod) {
+      const pmId = editingBankMethod._id || editingBankMethod.id;
+      updatePaymentMethodMutation.mutate({ id: pmId, data: payload });
+    } else {
+      addPaymentMethodMutation.mutate(payload);
+    }
+  };
+
+  const closePaymentMethodForm = () => {
+    closeUpiConfigForm();
+    closeBankConfigForm();
+  };
+
+  const handleUpiGlobalToggle = (checked: boolean) => {
+    setUpiGlobalEnabled(checked);
+    enablePaymentMethodMutation.mutate({ type: 'upi', enabled: checked.toString() });
+  };
+
+  const handleBankGlobalToggle = (checked: boolean) => {
+    setBankGlobalEnabled(checked);
+    enablePaymentMethodMutation.mutate({ type: 'bank', enabled: checked.toString() });
   };
 
   // Keep state synced when API responds
@@ -266,15 +390,21 @@ export default function SettingsPage() {
         setFUpdate(s.forceUpdate ?? fallbackSettings.forceUpdate);
         setUMessage(s.updateMessage ?? fallbackSettings.updateMessage);
         setCVersion(s.currentVersion ?? fallbackSettings.currentVersion);
-        setBankEnabled(s.bankAccount?.enabled ?? fallbackSettings.bankAccount.enabled);
-        setBHolder(s.bankAccount?.accountHolder ?? fallbackSettings.bankAccount.accountHolder);
-        setBName(s.bankAccount?.bankName ?? fallbackSettings.bankAccount.bankName);
-        setBNumber(s.bankAccount?.accountNumber ?? fallbackSettings.bankAccount.accountNumber);
-        setBIfsc(s.bankAccount?.ifscCode ?? fallbackSettings.bankAccount.ifscCode);
-        setMerchantUpis(s.upis ?? fallbackSettings.upis ?? []);
+        setBankGlobalEnabled(s.bankAccount?.enabled ?? s.isBankEnabled ?? true);
+        setUpiGlobalEnabled(s.qrCode?.enabled ?? s.isUpiEnabled ?? true);
       }
     }
   }, [settingsRes]);
+
+  React.useEffect(() => {
+    if (paymentMethodsRes?.data) {
+      const d = paymentMethodsRes.data.data || paymentMethodsRes.data;
+      if (d && typeof d === 'object') {
+        if (d.isUpiEnabled !== undefined) setUpiGlobalEnabled(d.isUpiEnabled);
+        if (d.isBankEnabled !== undefined) setBankGlobalEnabled(d.isBankEnabled);
+      }
+    }
+  }, [paymentMethodsRes]);
 
   const handleMaintenanceSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -284,21 +414,6 @@ export default function SettingsPage() {
   const handleAppControlSave = (e: React.FormEvent) => {
     e.preventDefault();
     appControlMutation.mutate({ forceUpdate: fUpdate, updateMessage: uMessage, currentVersion: cVersion });
-  };
-
-  const handlePaymentSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    paymentMutation.mutate({
-      qrCode: { enabled: false, imageUrl: "" },
-      bankAccount: {
-        enabled: bankEnabled,
-        accountHolder: bHolder,
-        bankName: bName,
-        accountNumber: bNumber,
-        ifscCode: bIfsc
-      },
-      upis: merchantUpis
-    });
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
@@ -485,132 +600,80 @@ export default function SettingsPage() {
           </div>
         </TabsContent>
 
-        {/* Tab 2: Billing QR Code & Bank Accounts */}
-        <TabsContent value="billing" className="mt-6">
-          <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
-            <form onSubmit={handlePaymentSave}>
-              <CardHeader>
-                <CardTitle className="text-base font-bold text-white flex items-center gap-2">
-                  <Coins className="h-5 w-5 text-indigo-400" />
-                  Deposit Payment Gateways
-                </CardTitle>
-                <CardDescription className="text-slate-500 text-xs">
-                  Set bank credentials and merchant UPI configurations visible to users when making deposits.
-                </CardDescription>
+        {/* Tab 2: Billing Payment Setup */}
+        <TabsContent value="billing" className="mt-6 space-y-6">
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Card 1: UPI Gateway Configurations */}
+            <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
+              <CardHeader className="pb-4 border-b border-slate-850/60">
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-0.5">
+                    <CardTitle className="text-base font-bold text-white flex items-center gap-2">
+                      <Wallet className="h-5 w-5 text-indigo-400" />
+                      UPI Payment VPAs
+                    </CardTitle>
+                    <CardDescription className="text-slate-500 text-xs">
+                      Manage active UPI virtual payment addresses for user deposits.
+                    </CardDescription>
+                  </div>
+                  <Switch 
+                    checked={upiGlobalEnabled} 
+                    onCheckedChange={handleUpiGlobalToggle}
+                    className="data-[state=checked]:bg-indigo-600"
+                  />
+                </div>
               </CardHeader>
-              <CardContent className="space-y-6">
-                
-                {/* Bank Account Section */}
-                <div className="space-y-4 pb-6 border-b border-slate-850">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
-                      <Building className="h-4 w-4 text-slate-405" /> Bank Transfer credentials
-                    </h3>
-                    <Switch checked={bankEnabled} onCheckedChange={setBankEnabled} className="data-[state=checked]:bg-indigo-600" />
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="bHolder">Account Holder Name</Label>
-                      <Input
-                        id="bHolder"
-                        value={bHolder}
-                        onChange={(e) => setBHolder(e.target.value)}
-                        className="border-slate-800 bg-slate-950 text-white text-xs"
-                        disabled={!bankEnabled}
-                        required={bankEnabled}
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="bName">Bank Name</Label>
-                      <Input
-                        id="bName"
-                        value={bName}
-                        onChange={(e) => setBName(e.target.value)}
-                        className="border-slate-800 bg-slate-950 text-white text-xs"
-                        disabled={!bankEnabled}
-                        required={bankEnabled}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="bNumber">Account Number</Label>
-                      <Input
-                        id="bNumber"
-                        value={bNumber}
-                        onChange={(e) => setBNumber(e.target.value)}
-                        className="border-slate-800 bg-slate-950 text-white text-xs"
-                        disabled={!bankEnabled}
-                        required={bankEnabled}
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="bIfsc">IFSC Swift Code</Label>
-                      <Input
-                        id="bIfsc"
-                        value={bIfsc}
-                        onChange={(e) => setBIfsc(e.target.value)}
-                        className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
-                        disabled={!bankEnabled}
-                        required={bankEnabled}
-                      />
-                    </div>
-                  </div>
+              <CardContent className="pt-6 space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-slate-400">Configured handles:</span>
+                  <Button
+                    type="button"
+                    onClick={openUpiAdd}
+                    className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
+                  >
+                    <Plus className="h-4 w-4" /> Add UPI VPA
+                  </Button>
                 </div>
 
-                {/* UPI Gateway Credentials */}
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-col gap-0.5">
-                      <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
-                        <Wallet className="h-4 w-4 text-indigo-400" /> UPI Credentials
-                      </h3>
-                      <span className="text-[10px] text-slate-500">Configure multiple active merchant UPI handles for user deposits.</span>
-                    </div>
-                    <Button
-                      type="button"
-                      onClick={openUpiAdd}
-                      className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
-                    >
-                      <Plus className="h-4 w-4" /> Add UPI VPA
-                    </Button>
+                {isPaymentMethodsLoading ? (
+                  <div className="py-12 flex justify-center items-center">
+                    <Loader2 className="h-6 w-6 animate-spin text-indigo-550" />
                   </div>
-
-                  {merchantUpis.length === 0 ? (
-                    <div className="py-8 text-center text-slate-550 text-xs italic border border-dashed border-slate-850 rounded-lg">
-                      No merchant UPI VPAs configured yet. Click "Add UPI VPA" above.
-                    </div>
-                  ) : (
-                    <div className="border border-slate-850 rounded-lg overflow-hidden bg-slate-950/20">
-                      <Table>
-                        <TableHeader className="bg-slate-950/40 border-b border-slate-850">
-                          <TableRow className="border-slate-850 hover:bg-transparent">
-                            <TableHead className="text-slate-400 font-semibold text-xs py-2.5 pl-6">Payee Name</TableHead>
-                            <TableHead className="text-slate-400 font-semibold text-xs py-2.5">UPI ID (VPA)</TableHead>
-                            <TableHead className="text-slate-400 font-semibold text-xs py-2.5 text-center">Status</TableHead>
-                            <TableHead className="text-slate-400 font-semibold text-xs py-2.5 pr-6 text-right">Actions</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {merchantUpis.map((upi: any, index: number) => (
-                            <TableRow key={upi.id || index} className="border-slate-850 hover:bg-slate-900/15 transition-colors">
-                              <TableCell className="py-3 pl-6 text-xs text-white font-semibold">{upi.payeeName}</TableCell>
-                              <TableCell className="py-3 text-xs text-indigo-400 font-mono font-semibold">{upi.upiId}</TableCell>
-                              <TableCell className="py-3 text-center">
-                                {upi.enabled ? (
+                ) : upiMethods.length === 0 ? (
+                  <div className="py-8 text-center text-slate-550 text-xs italic border border-dashed border-slate-850 rounded-lg">
+                    No UPI VPAs configured. Click "Add UPI VPA".
+                  </div>
+                ) : (
+                  <div className="border border-slate-850 rounded-lg overflow-hidden bg-slate-950/20">
+                    <Table>
+                      <TableHeader className="bg-slate-950/40 border-b border-slate-850">
+                        <TableRow className="border-slate-850 hover:bg-transparent">
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pl-4">Payee</TableHead>
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2">UPI ID</TableHead>
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2 text-center">Status</TableHead>
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pr-4 text-right">Actions</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {upiMethods.map((pm: any) => {
+                          const pmId = pm._id || pm.id;
+                          return (
+                            <TableRow key={pmId} className="border-slate-850 hover:bg-slate-900/15 transition-colors">
+                              <TableCell className="py-2.5 pl-4 text-xs text-white font-semibold">{pm.upiPayeeName || pm.payeeName}</TableCell>
+                              <TableCell className="py-2.5 text-xs text-indigo-400 font-mono font-semibold truncate max-w-[120px]">{pm.upiId}</TableCell>
+                              <TableCell className="py-2.5 text-center">
+                                {pm.enabled ? (
                                   <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] px-1.5 py-0 font-bold">Active</Badge>
                                 ) : (
                                   <Badge variant="secondary" className="bg-slate-800 text-slate-500 text-[9px] px-1.5 py-0 font-bold">Disabled</Badge>
                                 )}
                               </TableCell>
-                              <TableCell className="py-3 pr-6 text-right">
+                              <TableCell className="py-2.5 pr-4 text-right">
                                 <div className="flex justify-end gap-1.5">
                                   <Button
                                     type="button"
                                     variant="outline"
-                                    onClick={() => openUpiEdit(upi, index)}
+                                    onClick={() => openUpiEdit(pm)}
                                     className="h-7 w-7 p-0 border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
                                   >
                                     <Edit className="h-3.5 w-3.5" />
@@ -618,7 +681,7 @@ export default function SettingsPage() {
                                   <Button
                                     type="button"
                                     variant="outline"
-                                    onClick={() => deleteMerchantUpi(index)}
+                                    onClick={() => deletePaymentMethodMutation.mutate(pmId)}
                                     className="h-7 w-7 p-0 border-slate-850 text-rose-450 hover:bg-rose-500/10 hover:text-rose-400"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
@@ -626,25 +689,116 @@ export default function SettingsPage() {
                                 </div>
                               </TableCell>
                             </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </div>
-                  )}
-                </div>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
               </CardContent>
-              <CardFooter className="border-t border-slate-850/60 pt-4">
-                <Button
-                  type="submit"
-                  disabled={paymentMutation.isPending}
-                  className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs ml-auto gap-1.5"
-                >
-                  {paymentMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
-                  Save Payment Channels
-                </Button>
-              </CardFooter>
-            </form>
-          </Card>
+            </Card>
+
+            {/* Card 2: Bank Account Configurations */}
+            <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
+              <CardHeader className="pb-4 border-b border-slate-850/60">
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-0.5">
+                    <CardTitle className="text-base font-bold text-white flex items-center gap-2">
+                      <Building className="h-5 w-5 text-indigo-400" />
+                      Bank Account Details
+                    </CardTitle>
+                    <CardDescription className="text-slate-500 text-xs">
+                      Manage bank transfer coordinates visible during user deposits.
+                    </CardDescription>
+                  </div>
+                  <Switch 
+                    checked={bankGlobalEnabled} 
+                    onCheckedChange={handleBankGlobalToggle}
+                    className="data-[state=checked]:bg-indigo-600"
+                  />
+                </div>
+              </CardHeader>
+              <CardContent className="pt-6 space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-slate-400">Configured accounts:</span>
+                  <Button
+                    type="button"
+                    onClick={openBankAdd}
+                    className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
+                  >
+                    <Plus className="h-4 w-4" /> Add Bank Account
+                  </Button>
+                </div>
+
+                {isPaymentMethodsLoading ? (
+                  <div className="py-12 flex justify-center items-center">
+                    <Loader2 className="h-6 w-6 animate-spin text-indigo-550" />
+                  </div>
+                ) : bankMethods.length === 0 ? (
+                  <div className="py-8 text-center text-slate-550 text-xs italic border border-dashed border-slate-850 rounded-lg">
+                    No Bank Accounts configured. Click "Add Bank Account".
+                  </div>
+                ) : (
+                  <div className="border border-slate-850 rounded-lg overflow-hidden bg-slate-950/20">
+                    <Table>
+                      <TableHeader className="bg-slate-950/40 border-b border-slate-850">
+                        <TableRow className="border-slate-850 hover:bg-transparent">
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pl-4">Holder / Bank</TableHead>
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2">Acc / IFSC</TableHead>
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2 text-center">Status</TableHead>
+                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pr-4 text-right">Actions</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {bankMethods.map((pm: any) => {
+                          const pmId = pm._id || pm.id;
+                          return (
+                            <TableRow key={pmId} className="border-slate-850 hover:bg-slate-900/15 transition-colors">
+                              <TableCell className="py-2.5 pl-4 text-xs font-semibold">
+                                <div className="text-white">{pm.accountHolderName || pm.accountHolder}</div>
+                                <div className="text-[10px] text-slate-550">{pm.bankName}</div>
+                              </TableCell>
+                              <TableCell className="py-2.5 text-xs font-mono font-semibold">
+                                <div className="text-indigo-400">{pm.accountNumber}</div>
+                                <div className="text-[10px] text-slate-550">{pm.ifscCode || pm.ifsc}</div>
+                              </TableCell>
+                              <TableCell className="py-2.5 text-center">
+                                {pm.enabled ? (
+                                  <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] px-1.5 py-0 font-bold">Active</Badge>
+                                ) : (
+                                  <Badge variant="secondary" className="bg-slate-800 text-slate-500 text-[9px] px-1.5 py-0 font-bold">Disabled</Badge>
+                                )}
+                              </TableCell>
+                              <TableCell className="py-2.5 pr-4 text-right">
+                                <div className="flex justify-end gap-1.5">
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => openBankEdit(pm)}
+                                    className="h-7 w-7 p-0 border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                                  >
+                                    <Edit className="h-3.5 w-3.5" />
+                                  </Button>
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => deletePaymentMethodMutation.mutate(pmId)}
+                                    className="h-7 w-7 p-0 border-slate-850 text-rose-455 hover:bg-rose-500/10 hover:text-rose-400"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </Button>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
 
         {/* Tab 3: Support Contacts */}
@@ -879,38 +1033,38 @@ export default function SettingsPage() {
       </Dialog>
 
       {/* Merchant UPI Configuration Dialog */}
-      <Dialog open={isUpiFormOpen} onOpenChange={(val) => !val && closeUpiForm()}>
+      <Dialog open={isUpiConfigFormOpen} onOpenChange={(val) => !val && closeUpiConfigForm()}>
         <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Wallet className="h-5 w-5 text-indigo-400" />
-              {editingUpiIndex !== null ? 'Edit Merchant UPI VPA' : 'Add Merchant UPI VPA'}
+              {editingUpiMethod ? 'Edit Merchant UPI VPA' : 'Add Merchant UPI VPA'}
             </DialogTitle>
             <DialogDescription className="text-slate-400 text-xs">
               Configure deposit virtual payment addresses for client transactions.
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleUpiSubmitLocal} className="space-y-4 pt-2">
+          <form onSubmit={handleUpiSubmit} className="space-y-4 pt-2">
             <div className="space-y-1.5">
-              <Label htmlFor="payeeNameInput">Payee Name</Label>
+              <Label htmlFor="upiPayeeName">Payee Name</Label>
               <Input
-                id="payeeNameInput"
+                id="upiPayeeName"
                 placeholder="e.g. MDPay Services Ltd"
-                value={payeeNameInput}
-                onChange={(e) => setPayeeNameInput(e.target.value)}
+                value={upiPayeeName}
+                onChange={(e) => setUpiPayeeName(e.target.value)}
                 className="border-slate-800 bg-slate-950 text-white text-xs"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="upiIdInput">UPI ID (VPA Address)</Label>
+              <Label htmlFor="upiId">UPI ID (VPA Address)</Label>
               <Input
-                id="upiIdInput"
+                id="upiId"
                 placeholder="e.g. mdpay@okaxis"
-                value={upiIdInput}
-                onChange={(e) => setUpiIdInput(e.target.value)}
+                value={upiId}
+                onChange={(e) => setUpiId(e.target.value)}
                 className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
                 required
               />
@@ -922,8 +1076,8 @@ export default function SettingsPage() {
                 <span className="text-[9px] text-slate-550">Users can pay to this address immediately</span>
               </div>
               <Switch 
-                checked={upiEnabledInput} 
-                onCheckedChange={setUpiEnabledInput}
+                checked={upiEnabled} 
+                onCheckedChange={setUpiEnabled}
                 className="data-[state=checked]:bg-indigo-600"
               />
             </div>
@@ -932,16 +1086,126 @@ export default function SettingsPage() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={closeUpiForm}
+                onClick={closeUpiConfigForm}
                 className="border-slate-800 text-slate-355 hover:bg-slate-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
+                disabled={addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending}
                 className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
               >
-                {editingUpiIndex !== null ? 'Save Changes' : 'Add UPI VPA'}
+                {addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  editingUpiMethod ? 'Save Changes' : 'Add UPI VPA'
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Merchant Bank Account Configuration Dialog */}
+      <Dialog open={isBankConfigFormOpen} onOpenChange={(val) => !val && closeBankConfigForm()}>
+        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Building className="h-5 w-5 text-indigo-400" />
+              {editingBankMethod ? 'Edit Bank Account' : 'Add Bank Account'}
+            </DialogTitle>
+            <DialogDescription className="text-slate-400 text-xs">
+              Configure deposit bank accounts for client transfers.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleBankSubmit} className="space-y-4 pt-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="bankAccountHolder">Account Holder Name</Label>
+              <Input
+                id="bankAccountHolder"
+                placeholder="e.g. MDPay Services Ltd"
+                value={bankAccountHolder}
+                onChange={(e) => setBankAccountHolder(e.target.value)}
+                className="border-slate-800 bg-slate-950 text-white text-xs"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="bankName">Bank Name</Label>
+              <Input
+                id="bankName"
+                placeholder="e.g. State Bank of India"
+                value={bankName}
+                onChange={(e) => setBankName(e.target.value)}
+                className="border-slate-800 bg-slate-950 text-white text-xs"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="bankAccountNumber">Account Number</Label>
+              <Input
+                id="bankAccountNumber"
+                placeholder="e.g. 1234567890"
+                value={bankAccountNumber}
+                onChange={(e) => setBankAccountNumber(e.target.value)}
+                className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="bankIfsc">IFSC Code</Label>
+              <Input
+                id="bankIfsc"
+                placeholder="e.g. SBIN0001234"
+                value={bankIfsc}
+                onChange={(e) => setBankIfsc(e.target.value)}
+                className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
+                required
+              />
+            </div>
+
+            <div className="flex items-center justify-between rounded-lg border border-slate-850 bg-slate-950/45 p-3">
+              <div className="flex flex-col gap-0.5">
+                <span className="text-xs font-semibold text-slate-200">Active Status</span>
+                <span className="text-[9px] text-slate-550">Users can pay to this account immediately</span>
+              </div>
+              <Switch 
+                checked={bankEnabledState} 
+                onCheckedChange={setBankEnabledState}
+                className="data-[state=checked]:bg-indigo-600"
+              />
+            </div>
+
+            <DialogFooter className="pt-4 gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={closeBankConfigForm}
+                className="border-slate-800 text-slate-355 hover:bg-slate-850 hover:text-white text-xs"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                disabled={addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending}
+                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+              >
+                {addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  editingBankMethod ? 'Save Changes' : 'Add Bank Account'
+                )}
               </Button>
             </DialogFooter>
           </form>

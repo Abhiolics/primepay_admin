@@ -180,3 +180,14 @@ export const upiApi = {
   getAllUpisAdmin: () => apiClient.get('upi/admin/all'),
 };
 
+export const paymentMethodApi = {
+  getPaymentMethods: () => apiClient.get('payment/payment-methods'),
+  getPaymentMethodsAdmin: () => apiClient.get('payment/admin/payment-methods'),
+  enablePaymentMethod: (data: { type: 'upi' | 'bank'; enabled: boolean | string }) => 
+    apiClient.put('payment/admin/payment-methods/enable', data),
+  addPaymentMethod: (data: any) => apiClient.post('payment/admin/payment-methods', data),
+  updatePaymentMethod: (id: string, data: any) => apiClient.put(`payment/admin/payment-methods/${id}`, data),
+  deletePaymentMethod: (id: string) => apiClient.delete(`payment/admin/payment-methods/${id}`),
+};
+
+
