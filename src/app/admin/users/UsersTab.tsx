@@ -67,7 +67,7 @@ export default function UserManagementPage() {
   
   // Wallet Adjust form state
   const [adjustAmount, setAdjustAmount] = useState('');
-  const [adjustType, setAdjustType] = useState<'credit' | 'debit'>('credit');
+  const [adjustType, setAdjustType] = useState<'credit' | 'debit'>('debit');
   const [adjustReason, setAdjustReason] = useState('');
   const [isAdjustOpen, setIsAdjustOpen] = useState(false);
 
@@ -415,18 +415,12 @@ export default function UserManagementPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label htmlFor="adjustType">Type</Label>
-                <Select
-                  value={adjustType}
-                  onValueChange={(val: string | null) => { if (val) setAdjustType(val as 'credit' | 'debit'); }}
-                >
-                  <SelectTrigger className="border-slate-800 bg-slate-950">
-                    <SelectValue placeholder="Select type" />
-                  </SelectTrigger>
-                  <SelectContent className="border-slate-800 bg-slate-900 text-white">
-                    <SelectItem value="credit" className="focus:bg-slate-800 focus:text-white cursor-pointer text-emerald-400">Credit (+)</SelectItem>
-                    <SelectItem value="debit" className="focus:bg-slate-800 focus:text-white cursor-pointer text-rose-450">Debit (-)</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Input
+                  id="adjustType"
+                  value="Debit (-)"
+                  className="border-slate-800 bg-slate-950 text-rose-450 font-semibold"
+                  disabled
+                />
               </div>
 
               <div className="space-y-1.5">
