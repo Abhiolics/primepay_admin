@@ -116,7 +116,7 @@ export default function Sidebar({ className, activeTab, setActiveTab }: SidebarP
 
       <div className="border-t border-slate-800 p-4 space-y-2">
         <button
-          onClick={logout}
+          onClick={() => logout()}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-800/40 px-4 py-2.5 text-sm font-medium text-slate-400 border border-slate-800/50 hover:bg-rose-500/10 hover:text-rose-400 hover:border-rose-500/20 transition-all duration-200 cursor-pointer"
         >
           <LogOut className="h-4 w-4" />

@@ -25,7 +25,7 @@ interface AuthContextType {
   sendOtp: (email: string) => Promise<void>;
   verifyOtp: (email: string, otp: string) => Promise<void>;
   register: (data: any) => Promise<void>;
-  logout: () => void;
+  logout: (reason?: string) => void;
   refreshUser: () => Promise<void>;
 }
 
@@ -36,6 +36,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
   const [isSandboxMode, setIsSandboxMode] = useState(false);
   const router = useRouter();
+
+  const logout = (reason?: string) => {
+    localStorage.removeItem('token');
+    setUser(null);
+    if (typeof reason === 'string') {
+      toast.warning(reason);
+    } else {
+      toast.success('Logged out successfully');
+    }
+    router.push('/auth/login');
+  };
 
   const fetchMe = async () => {
     try {
@@ -66,6 +77,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!user) return;
+
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const resetTimer = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        logout('Session expired due to 10 minutes of inactivity');
+      }, 10 * 60 * 1000); // 10 minutes
+    };
+
+    // Events to track user activity
+    const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart'];
+
+    // Initialize timer
+    resetTimer();
+
+    // Add event listeners
+    events.forEach(event => {
+      window.addEventListener(event, resetTimer);
+    });
+
+    return () => {
+      clearTimeout(timeoutId);
+      events.forEach(event => {
+        window.removeEventListener(event, resetTimer);
+      });
+    };
+  }, [user]);
 
   const sendOtp = async (email: string) => {
     try {
@@ -103,13 +145,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       toast.error(err.message || 'Registration failed');
       throw err;
     }
-  };
-
-  const logout = () => {
-    localStorage.removeItem('token');
-    setUser(null);
-    toast.success('Logged out successfully');
-    router.push('/auth/login');
   };
 
   const setSandboxMode = (mode: boolean) => {
