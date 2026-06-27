@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import React, { useState, useEffect } from 'react';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { adminApi, upiApi } from '@/lib/api';
 import { 
   Table, 
@@ -61,9 +62,24 @@ const fallbackUpis = [
 ];
 
 export default function UserManagementPage() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedUser, setSelectedUser] = useState<any>(null);
+
+  const pageParam = searchParams.get('page');
+  const initialPage = pageParam ? parseInt(pageParam, 10) : 1;
+  const [currentPage, setCurrentPage] = useState(initialPage);
+
+  const handlePageChange = (newPage: number) => {
+    setCurrentPage(newPage);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', newPage.toString());
+    router.push(`${pathname}?${params.toString()}`);
+  };
   
   // Wallet Adjust form state
   const [adjustAmount, setAdjustAmount] = useState('');
@@ -77,10 +93,11 @@ export default function UserManagementPage() {
   }, []);
 
   // Fetch Users
-  const { data: usersRes, isLoading: isQueryLoading, error, isError } = useQuery({
-    queryKey: ['admin', 'users'],
-    queryFn: () => adminApi.getUsers(),
+  const { data: usersRes, isLoading: isQueryLoading, isFetching, error, isError } = useQuery({
+    queryKey: ['admin', 'users', currentPage],
+    queryFn: () => adminApi.getUsers(currentPage),
     enabled: mounted,
+    placeholderData: keepPreviousData,
   });
 
   // Fetch UPIs
@@ -135,6 +152,15 @@ export default function UserManagementPage() {
   };
 
   const users = getUsersList();
+
+  const getPagination = () => {
+    if (!usersRes) return { page: 1, limit: 10, total: 0, pages: 1 };
+    if (usersRes.data?.data?.pagination) return usersRes.data.data.pagination;
+    if (usersRes.data?.pagination) return usersRes.data.pagination;
+    return { page: 1, limit: 10, total: 0, pages: 1 };
+  };
+
+  const pagination = getPagination();
 
   // Mutation: Block/Unblock
   const toggleBlockMutation = useMutation({
@@ -238,8 +264,14 @@ export default function UserManagementPage() {
               No accounts matching criteria found.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
+            <>
+              <div className="overflow-x-auto relative">
+                {isFetching && (
+                  <div className="absolute inset-0 bg-slate-950/20 backdrop-blur-[1px] z-10 flex items-center justify-center">
+                    <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+                  </div>
+                )}
+                <Table>
                 <TableHeader className="border-slate-800 bg-slate-950/45">
                   <TableRow className="border-slate-850 hover:bg-transparent">
                     <TableHead className="text-slate-400 font-semibold py-3.5">User Profile</TableHead>
@@ -394,6 +426,38 @@ export default function UserManagementPage() {
                 </TableBody>
               </Table>
             </div>
+            {/* Pagination Controls */}
+            {users.length > 0 && (
+              <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950/45 px-4 py-3">
+                <div className="text-sm text-slate-400">
+                  Showing <span className="font-medium text-white">{(pagination.page - 1) * pagination.limit + 1}</span> to <span className="font-medium text-white">{Math.min(pagination.page * pagination.limit, pagination.total)}</span> of <span className="font-medium text-white">{pagination.total}</span> users
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handlePageChange(Math.max(1, pagination.page - 1))}
+                    disabled={pagination.page <= 1}
+                    className="border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-900 hover:text-white"
+                  >
+                    Previous
+                  </Button>
+                  <div className="text-sm text-slate-400 mx-2">
+                    Page {pagination.page} of {pagination.pages}
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handlePageChange(Math.min(pagination.pages, pagination.page + 1))}
+                    disabled={pagination.page >= pagination.pages}
+                    className="border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-900 hover:text-white"
+                  >
+                    Next
+                  </Button>
+                </div>
+              </div>
+            )}
+          </>
           )}
         </CardContent>
       </Card>

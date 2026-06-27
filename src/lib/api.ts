@@ -56,7 +56,7 @@ export const authApi = {
 
 export const adminApi = {
   getDashboard: () => apiClient.get('admin/dashboard'),
-  getUsers: () => apiClient.get('admin/users'),
+  getUsers: (page: number = 1) => apiClient.get(`admin/users?page=${page}`),
   getUserDetails: (id: string) => apiClient.get(`admin/users/${id}`),
   blockUser: (id: string) => apiClient.patch(`admin/users/${id}/block`),
   unblockUser: (id: string) => apiClient.patch(`admin/users/${id}/unblock`),
