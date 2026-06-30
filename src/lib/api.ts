@@ -104,7 +104,7 @@ export const giftCodeApi = {
 };
 
 export const depositApi = {
-  getAllDepositsAdmin: () => apiClient.get('deposits/admin'),
+  getAllDepositsAdmin: (page: number = 1) => apiClient.get(`deposits/admin?page=${page}`),
   approveDeposit: (id: string, reason?: string) => apiClient.put(`deposits/admin/${id}/approve`, { reason }),
   rejectDeposit: (id: string) => apiClient.put(`deposits/admin/${id}/reject`),
   
