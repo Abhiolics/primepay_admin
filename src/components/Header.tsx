@@ -85,9 +85,9 @@ export default function Header() {
   const getBreadcrumbs = () => {
     return (
       <div className="flex items-center text-sm">
-        <span className="text-slate-400 capitalize">Admin</span>
-        <span className="mx-2 text-slate-650">/</span>
-        <span className="text-indigo-400 font-semibold capitalize">
+        <span className="text-zinc-400 capitalize">Admin</span>
+        <span className="mx-2 text-zinc-650">/</span>
+        <span className="text-amber-400 font-semibold capitalize">
           {activeTab.replace(/-/g, ' ')}
         </span>
       </div>
@@ -95,7 +95,7 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 right-0 left-64 z-10 flex h-16 items-center justify-between border-b border-slate-800 bg-slate-950/60 px-8 backdrop-blur-xl">
+    <header className="fixed top-0 right-0 left-64 z-10 flex h-16 items-center justify-between border-b border-zinc-800 bg-zinc-950/60 px-8 backdrop-blur-xl">
       {/* Breadcrumbs */}
       <div className="flex items-center text-sm">{getBreadcrumbs()}</div>
 
@@ -104,23 +104,23 @@ export default function Header() {
         {/* Notifications Dropdown */}
         <DropdownMenu onOpenChange={setIsOpen}>
           <DropdownMenuTrigger
-            className="relative flex h-10 w-10 items-center justify-center rounded-md border border-slate-850 bg-slate-900/50 hover:bg-slate-850 text-slate-300 hover:text-white cursor-pointer transition-colors"
+            className="relative flex h-10 w-10 items-center justify-center rounded-md border border-zinc-850 bg-zinc-900/50 hover:bg-zinc-850 text-zinc-300 hover:text-white cursor-pointer transition-colors"
           >
             <Bell className="h-5 w-5" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white ring-2 ring-slate-950">
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-600 text-[10px] font-bold text-white ring-2 ring-zinc-950">
                 {unreadCount}
               </span>
             )}
           </DropdownMenuTrigger>
           
-          <DropdownMenuContent align="end" className="w-80 border-slate-800 bg-slate-900 p-0 text-white">
-            <div className="flex items-center justify-between border-b border-slate-850 p-4">
+          <DropdownMenuContent align="end" className="w-80 border-zinc-800 bg-zinc-900 p-0 text-white">
+            <div className="flex items-center justify-between border-b border-zinc-850 p-4">
               <span className="font-semibold text-sm">Notifications</span>
               {unreadCount > 0 && (
                 <button
                   onClick={() => markAllReadMutation.mutate()}
-                  className="flex items-center gap-1 text-[11px] text-indigo-400 hover:text-indigo-300"
+                  className="flex items-center gap-1 text-[11px] text-amber-400 hover:text-amber-300"
                 >
                   <CheckCheck className="h-3 w-3" />
                   Mark all read
@@ -130,12 +130,12 @@ export default function Header() {
 
             <div className="max-h-64 overflow-y-auto custom-scrollbar p-2 space-y-1">
               {isNotificationsLoading ? (
-                <div className="flex flex-col items-center justify-center py-8 text-slate-500 gap-2">
-                  <Loader2 className="h-5 w-5 animate-spin text-indigo-400" />
+                <div className="flex flex-col items-center justify-center py-8 text-zinc-500 gap-2">
+                  <Loader2 className="h-5 w-5 animate-spin text-amber-400" />
                   <span className="text-xs">Loading notifications...</span>
                 </div>
               ) : notifications.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-500">
+                <div className="py-8 text-center text-xs text-zinc-500">
                   No notifications found
                 </div>
               ) : (
@@ -149,13 +149,13 @@ export default function Header() {
                     }}
                     className={`flex flex-col rounded-lg p-2.5 transition-colors cursor-pointer text-left ${
                       !(notif.read || notif.isRead)
-                        ? 'bg-indigo-600/10 hover:bg-indigo-600/15 border-l-2 border-indigo-500'
-                        : 'hover:bg-slate-850/50'
+                        ? 'bg-amber-600/10 hover:bg-amber-600/15 border-l-2 border-amber-500'
+                        : 'hover:bg-zinc-850/50'
                     }`}
                   >
-                    <span className="text-xs font-medium text-slate-250">{notif.title || 'System Alert'}</span>
-                    <span className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">{notif.message || notif.description}</span>
-                    <span className="text-[9px] text-slate-500 mt-1.5">
+                    <span className="text-xs font-medium text-zinc-250">{notif.title || 'System Alert'}</span>
+                    <span className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">{notif.message || notif.description}</span>
+                    <span className="text-[9px] text-zinc-500 mt-1.5">
                       {notif.createdAt ? new Date(notif.createdAt).toLocaleDateString() : 'Just now'}
                     </span>
                   </div>
@@ -167,9 +167,9 @@ export default function Header() {
 
         {/* Profile Label */}
         <div
-          className="flex items-center gap-2 border border-slate-850 bg-slate-900/50 px-3 py-1.5 rounded-md text-slate-350 text-xs font-medium select-none"
+          className="flex items-center gap-2 border border-zinc-850 bg-zinc-900/50 px-3 py-1.5 rounded-md text-zinc-350 text-xs font-medium select-none"
         >
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400">
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/20 text-amber-400">
             <User className="h-4.5 w-4.5" />
           </div>
           <span className="max-w-[100px] truncate">

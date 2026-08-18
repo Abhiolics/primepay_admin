@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MDPay Operations Dashboard",
-  description: "Enterprise Operations & Admin Panel for MDPay investment and task platform",
+  title: "PrimePay Operations Dashboard",
+  description: "Enterprise Operations & Admin Panel for PrimePay investment and task platform",
 };
 
 export default function RootLayout({
@@ -28,7 +28,7 @@ export default function RootLayout({
       lang="en"
       className={`${sansFont.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-50">
+      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-50">
         <Providers>{children}</Providers>
       </body>
     </html>

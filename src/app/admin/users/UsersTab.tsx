@@ -68,6 +68,7 @@ export default function UserManagementPage() {
 
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [selectedUser, setSelectedUser] = useState<any>(null);
 
   const pageParam = searchParams.get('page');
@@ -92,10 +93,24 @@ export default function UserManagementPage() {
     setMounted(true);
   }, []);
 
+  // Debounce search term
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+      if (searchTerm !== debouncedSearch) {
+        setCurrentPage(1);
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('page', '1');
+        router.push(`${pathname}?${params.toString()}`);
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [searchTerm, debouncedSearch, pathname, router, searchParams]);
+
   // Fetch Users
   const { data: usersRes, isLoading: isQueryLoading, isFetching, error, isError } = useQuery({
-    queryKey: ['admin', 'users', currentPage],
-    queryFn: () => adminApi.getUsers(currentPage),
+    queryKey: ['admin', 'users', currentPage, debouncedSearch],
+    queryFn: () => adminApi.getUsers(currentPage, debouncedSearch),
     enabled: mounted,
     placeholderData: keepPreviousData,
   });
@@ -233,53 +248,53 @@ export default function UserManagementPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white font-sans">User Directory</h1>
-          <p className="text-slate-400 text-sm">Control account statuses, manage security holds, and adjust wallet balances.</p>
+          <p className="text-zinc-400 text-sm">Control account statuses, manage security holds, and adjust wallet balances.</p>
         </div>
         
         {/* Search controls */}
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+          <Search className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
           <Input
             placeholder="Search name, email, or phone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 border-slate-800 bg-slate-900/50 text-white focus-visible:ring-indigo-500"
+            className="pl-10 border-zinc-800 bg-zinc-900/50 text-white focus-visible:ring-amber-500"
           />
         </div>
       </div>
 
-      <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+      <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="flex h-60 flex-col items-center justify-center gap-4">
-              <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-              <p className="text-sm text-slate-400">Loading user registry...</p>
+              <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+              <p className="text-sm text-zinc-400">Loading user registry...</p>
             </div>
           ) : isError ? (
             <div className="py-20 text-center text-rose-400 text-sm">
               Failed to load users: {error instanceof Error ? error.message : 'Unknown error'}
             </div>
           ) : filteredUsers.length === 0 ? (
-            <div className="py-20 text-center text-slate-500 text-sm">
+            <div className="py-20 text-center text-zinc-500 text-sm">
               No accounts matching criteria found.
             </div>
           ) : (
             <>
               <div className="overflow-x-auto relative">
                 {isFetching && (
-                  <div className="absolute inset-0 bg-slate-950/20 backdrop-blur-[1px] z-10 flex items-center justify-center">
-                    <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+                  <div className="absolute inset-0 bg-zinc-950/20 backdrop-blur-[1px] z-10 flex items-center justify-center">
+                    <Loader2 className="h-6 w-6 animate-spin text-amber-500" />
                   </div>
                 )}
                 <Table>
-                <TableHeader className="border-slate-800 bg-slate-950/45">
-                  <TableRow className="border-slate-850 hover:bg-transparent">
-                    <TableHead className="text-slate-400 font-semibold py-3.5">User Profile</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5">Contact</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Wallet Balance</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-center">UPI</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Account State</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Actions</TableHead>
+                <TableHeader className="border-zinc-800 bg-zinc-950/45">
+                  <TableRow className="border-zinc-850 hover:bg-transparent">
+                    <TableHead className="text-zinc-400 font-semibold py-3.5">User Profile</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5">Contact</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Wallet Balance</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">UPI</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">Account State</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -292,31 +307,31 @@ export default function UserManagementPage() {
                     });
 
                     return (
-                      <TableRow key={userId} className="border-slate-850 hover:bg-slate-900/20 transition-colors">
+                      <TableRow key={userId} className="border-zinc-850 hover:bg-zinc-900/20 transition-colors">
                         <TableCell className="font-medium">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-slate-300 shrink-0">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-800 text-zinc-300 shrink-0">
                               <User className="h-4 w-4" />
                             </div>
                             <div className="flex flex-col min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-sm font-semibold text-slate-200 truncate max-w-[120px]">{u.fullName}</span>
+                                <span className="text-sm font-semibold text-zinc-200 truncate max-w-[120px]">{u.fullName}</span>
                                 {u.isBlocked && (
                                   <Badge variant="destructive" className="bg-rose-500/10 text-rose-400 hover:bg-rose-500/10 border border-rose-500/20 text-[9px] px-1 py-0 shrink-0 font-semibold">
                                     Blocked
                                   </Badge>
                                 )}
                               </div>
-                              <span className="text-[11px] text-slate-500 mt-0.5 truncate max-w-[150px]">{u.email}</span>
-                              <span className="text-[9px] text-slate-600 font-mono mt-0.5 truncate max-w-[150px]">ID: {userId}</span>
+                              <span className="text-[11px] text-zinc-500 mt-0.5 truncate max-w-[150px]">{u.email}</span>
+                              <span className="text-[9px] text-zinc-600 font-mono mt-0.5 truncate max-w-[150px]">ID: {userId}</span>
                             </div>
                           </div>
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-col">
-                            <span className="text-slate-350 text-xs font-mono">{u.phoneNumber}</span>
+                            <span className="text-zinc-350 text-xs font-mono">{u.phoneNumber}</span>
                             {u.registeredAt && (
-                              <span className="text-[10px] text-slate-500 mt-0.5">
+                              <span className="text-[10px] text-zinc-500 mt-0.5">
                                 Reg: {new Date(u.registeredAt).toLocaleDateString('en-IN')}
                               </span>
                             )}
@@ -329,19 +344,19 @@ export default function UserManagementPage() {
                             </span>
                             <div className="flex items-center gap-1.5 mt-0.5 text-[9px] font-mono shrink-0">
                               <span className="text-emerald-400">Cr: ₹{(u.wallet?.totalCredited ?? 0).toLocaleString('en-IN')}</span>
-                              <span className="text-slate-600">|</span>
+                              <span className="text-zinc-600">|</span>
                               <span className="text-rose-450">Dr: ₹{(u.wallet?.totalDebited ?? 0).toLocaleString('en-IN')}</span>
                             </div>
                           </div>
                         </TableCell>
                         <TableCell className="text-center">
                           {userUpis.length === 0 ? (
-                            <span className="text-slate-600 text-xs italic">No UPI Registered</span>
+                            <span className="text-zinc-600 text-xs italic">No UPI Registered</span>
                           ) : (
                             <div className="flex flex-col gap-1.5 items-center justify-center">
                               {userUpis.map((upi: any) => (
                                 <div key={upi._id || upi.id} className="flex items-center gap-1.5 justify-center group/upi font-mono text-xs">
-                                  <span className="text-indigo-400 font-semibold">{upi.upiId}</span>
+                                  <span className="text-amber-400 font-semibold">{upi.upiId}</span>
                                   {upi.isPrimary && (
                                     <Badge className="bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/10 border border-emerald-500/20 text-[9px] px-1 py-0 font-bold shrink-0">
                                       Primary
@@ -352,7 +367,7 @@ export default function UserManagementPage() {
                                       navigator.clipboard.writeText(upi.upiId);
                                       toast.success(`Copied: ${upi.upiId}`);
                                     }}
-                                    className="p-0.5 rounded text-slate-500 hover:text-indigo-400 hover:bg-slate-800/80 transition-colors opacity-0 group-hover/upi:opacity-100 cursor-pointer"
+                                    className="p-0.5 rounded text-zinc-500 hover:text-amber-400 hover:bg-zinc-800/80 transition-colors opacity-0 group-hover/upi:opacity-100 cursor-pointer"
                                     title="Copy UPI ID"
                                   >
                                     <Copy className="h-3 w-3" />
@@ -368,7 +383,7 @@ export default function UserManagementPage() {
                               Active
                             </Badge>
                           ) : (
-                            <Badge variant="secondary" className="bg-slate-800 text-slate-400">
+                            <Badge variant="secondary" className="bg-zinc-800 text-zinc-400">
                               Deactivated
                             </Badge>
                           )}
@@ -383,7 +398,7 @@ export default function UserManagementPage() {
                               }}
                               size="sm"
                               variant="outline"
-                              className="h-8 border-slate-800 bg-slate-950 text-indigo-400 hover:bg-indigo-500/10 hover:text-indigo-300 gap-1 text-xs"
+                              className="h-8 border-zinc-800 bg-zinc-950 text-amber-400 hover:bg-amber-500/10 hover:text-amber-300 gap-1 text-xs"
                             >
                               <Wallet className="h-3.5 w-3.5" />
                               Adjust Wallet
@@ -394,7 +409,7 @@ export default function UserManagementPage() {
                               onClick={() => toggleBlockMutation.mutate({ id: userId, isBlocked: u.isBlocked })}
                               size="icon"
                               variant="outline"
-                              className={`h-8 w-8 border-slate-800 bg-slate-950 ${
+                              className={`h-8 w-8 border-zinc-800 bg-zinc-950 ${
                                 u.isBlocked 
                                   ? 'text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300' 
                                   : 'text-rose-450 hover:bg-rose-500/10 hover:text-rose-400'
@@ -409,9 +424,9 @@ export default function UserManagementPage() {
                               onClick={() => toggleActiveMutation.mutate({ id: userId, isActive: u.isActive })}
                               size="icon"
                               variant="outline"
-                              className={`h-8 w-8 border-slate-800 bg-slate-950 ${
+                              className={`h-8 w-8 border-zinc-800 bg-zinc-950 ${
                                 u.isActive 
-                                  ? 'text-slate-400 hover:bg-slate-800 hover:text-white' 
+                                  ? 'text-zinc-400 hover:bg-zinc-800 hover:text-white' 
                                   : 'text-blue-400 hover:bg-blue-500/10 hover:text-blue-300'
                               }`}
                               title={u.isActive ? 'Deactivate User' : 'Activate User'}
@@ -428,8 +443,8 @@ export default function UserManagementPage() {
             </div>
             {/* Pagination Controls */}
             {users.length > 0 && (
-              <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950/45 px-4 py-3">
-                <div className="text-sm text-slate-400">
+              <div className="flex items-center justify-between border-t border-zinc-800 bg-zinc-950/45 px-4 py-3">
+                <div className="text-sm text-zinc-400">
                   Showing <span className="font-medium text-white">{(pagination.page - 1) * pagination.limit + 1}</span> to <span className="font-medium text-white">{Math.min(pagination.page * pagination.limit, pagination.total)}</span> of <span className="font-medium text-white">{pagination.total}</span> users
                 </div>
                 <div className="flex items-center gap-2">
@@ -438,11 +453,11 @@ export default function UserManagementPage() {
                     size="sm"
                     onClick={() => handlePageChange(Math.max(1, pagination.page - 1))}
                     disabled={pagination.page <= 1}
-                    className="border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-900 hover:text-white"
+                    className="border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900 hover:text-white"
                   >
                     Previous
                   </Button>
-                  <div className="text-sm text-slate-400 mx-2">
+                  <div className="text-sm text-zinc-400 mx-2">
                     Page {pagination.page} of {pagination.pages}
                   </div>
                   <Button
@@ -450,7 +465,7 @@ export default function UserManagementPage() {
                     size="sm"
                     onClick={() => handlePageChange(Math.min(pagination.pages, pagination.page + 1))}
                     disabled={pagination.page >= pagination.pages}
-                    className="border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-900 hover:text-white"
+                    className="border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900 hover:text-white"
                   >
                     Next
                   </Button>
@@ -464,13 +479,13 @@ export default function UserManagementPage() {
 
       {/* Wallet Adjustment Dialog Modal */}
       <Dialog open={isAdjustOpen} onOpenChange={setIsAdjustOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-md sm:max-w-md">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-md sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Wallet className="h-5 w-5 text-indigo-400" />
+              <Wallet className="h-5 w-5 text-amber-400" />
               Adjust Wallet Balance
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Directly credit or debit wallet balance for <strong>{selectedUser?.fullName}</strong>.
             </DialogDescription>
           </DialogHeader>
@@ -482,7 +497,7 @@ export default function UserManagementPage() {
                 <Input
                   id="adjustType"
                   value="Debit (-)"
-                  className="border-slate-800 bg-slate-950 text-rose-450 font-semibold"
+                  className="border-zinc-800 bg-zinc-950 text-rose-450 font-semibold"
                   disabled
                 />
               </div>
@@ -495,7 +510,7 @@ export default function UserManagementPage() {
                   placeholder="1000"
                   value={adjustAmount}
                   onChange={(e) => setAdjustAmount(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700"
                   required
                 />
               </div>
@@ -508,7 +523,7 @@ export default function UserManagementPage() {
                 placeholder="Referral bonus / correction adjustment / refund"
                 value={adjustReason}
                 onChange={(e) => setAdjustReason(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 resize-none h-20"
+                className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 resize-none h-20"
                 required
               />
             </div>
@@ -518,14 +533,14 @@ export default function UserManagementPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setIsAdjustOpen(false)}
-                className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white"
+                className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={adjustWalletMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold"
               >
                 {adjustWalletMutation.isPending ? (
                   <>

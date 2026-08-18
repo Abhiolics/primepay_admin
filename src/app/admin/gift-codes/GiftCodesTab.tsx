@@ -198,8 +198,8 @@ export default function GiftCodesPage() {
   if (!mounted) {
     return (
       <div className="flex h-60 flex-col items-center justify-center gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-        <p className="text-sm text-slate-400">Loading UI Layout...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+        <p className="text-sm text-zinc-400">Loading UI Layout...</p>
       </div>
     );
   }
@@ -209,44 +209,44 @@ export default function GiftCodesPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white">Promo & Gift Vouchers</h1>
-          <p className="text-slate-400 text-sm">Issue redeemable balance vouchers, configure usage caps, and manage promo campaign lifespans.</p>
+          <p className="text-zinc-400 text-sm">Issue redeemable balance vouchers, configure usage caps, and manage promo campaign lifespans.</p>
         </div>
         
         <Button 
           onClick={() => setIsFormOpen(true)}
-          className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 w-fit self-start md:self-auto"
+          className="bg-amber-650 hover:bg-amber-550 text-white font-semibold gap-1.5 w-fit self-start md:self-auto"
         >
           <Plus className="h-4.5 w-4.5" />
           Generate Voucher
         </Button>
       </div>
 
-      <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+      <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="flex h-60 flex-col items-center justify-center gap-4">
-              <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-              <p className="text-sm text-slate-400">Loading active promo codes...</p>
+              <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+              <p className="text-sm text-zinc-400">Loading active promo codes...</p>
             </div>
           ) : isError ? (
             <div className="py-20 text-center text-rose-400 text-sm">
               Failed to load gift codes: {error instanceof Error ? error.message : 'Unknown error'}
             </div>
           ) : giftCodes.length === 0 ? (
-            <div className="py-20 text-center text-slate-500 text-sm">
+            <div className="py-20 text-center text-zinc-500 text-sm">
               No promo vouchers generated. Click &quot;Generate Voucher&quot; to build coupon structures.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
-                <TableHeader className="border-slate-800 bg-slate-950/45">
-                  <TableRow className="border-slate-850 hover:bg-transparent">
-                    <TableHead className="text-slate-400 font-semibold py-3.5">Coupon Code</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5">Reward Value</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5">Usage Metrics</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5">Expiration Date</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Status</TableHead>
-                    <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Actions</TableHead>
+                <TableHeader className="border-zinc-800 bg-zinc-950/45">
+                  <TableRow className="border-zinc-850 hover:bg-transparent">
+                    <TableHead className="text-zinc-400 font-semibold py-3.5">Coupon Code</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5">Reward Value</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5">Usage Metrics</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5">Expiration Date</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">Status</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -258,15 +258,15 @@ export default function GiftCodesPage() {
                     const usageRate = (used / g.maxUsers) * 100;
 
                     return (
-                      <TableRow key={codeId} className={`border-slate-850 hover:bg-slate-900/20 transition-colors ${
+                      <TableRow key={codeId} className={`border-zinc-850 hover:bg-zinc-900/20 transition-colors ${
                         (!g.isActive || isExpired) && 'opacity-65'
                       }`}>
                         <TableCell className="font-bold">
                           <div className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
                               <Gift className="h-4 w-4" />
                             </div>
-                            <span className="font-mono tracking-wider text-sm text-slate-200">{g.code}</span>
+                            <span className="font-mono tracking-wider text-sm text-zinc-200">{g.code}</span>
                           </div>
                         </TableCell>
                         <TableCell className="font-bold text-white text-sm">
@@ -274,21 +274,21 @@ export default function GiftCodesPage() {
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-col gap-1.5 max-w-[150px]">
-                            <div className="flex justify-between text-[10px] text-slate-500 font-semibold">
+                            <div className="flex justify-between text-[10px] text-zinc-500 font-semibold">
                               <span className="flex items-center gap-0.5"><Users2 className="h-3 w-3" /> {used}/{g.maxUsers} Claims</span>
                               <span>{Math.round(usageRate)}%</span>
                             </div>
-                            <div className="w-full bg-slate-950 rounded-full h-1.5 overflow-hidden border border-slate-900">
+                            <div className="w-full bg-zinc-950 rounded-full h-1.5 overflow-hidden border border-zinc-900">
                               <div 
-                                className={`h-full rounded-full ${usageRate >= 100 ? 'bg-rose-500' : 'bg-indigo-500'}`} 
+                                className={`h-full rounded-full ${usageRate >= 100 ? 'bg-rose-500' : 'bg-amber-500'}`} 
                                 style={{ width: `${Math.min(usageRate, 100)}%` }}
                               />
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell className="text-slate-350 text-xs">
+                        <TableCell className="text-zinc-350 text-xs">
                           <div className="flex items-center gap-1.5">
-                            <Calendar className="h-3.5 w-3.5 text-slate-500" />
+                            <Calendar className="h-3.5 w-3.5 text-zinc-500" />
                             <span>{expiry ? expiry.toLocaleDateString() : 'N/A'}</span>
                             {isExpired && (
                               <Badge className="bg-rose-500/10 text-rose-400 text-[9px] hover:bg-rose-500/10 border border-rose-500/20 px-1 py-0 scale-90">
@@ -303,7 +303,7 @@ export default function GiftCodesPage() {
                               Redeemable
                             </Badge>
                           ) : (
-                            <Badge variant="secondary" className="bg-slate-800 text-slate-400">
+                            <Badge variant="secondary" className="bg-zinc-800 text-zinc-400">
                               Disabled
                             </Badge>
                           )}
@@ -315,11 +315,11 @@ export default function GiftCodesPage() {
                               onClick={() => toggleMutation.mutate(codeId)}
                               variant="outline"
                               size="icon"
-                              className="h-8 w-8 border-slate-800 bg-slate-950 text-slate-350 hover:bg-slate-850"
+                              className="h-8 w-8 border-zinc-800 bg-zinc-950 text-zinc-350 hover:bg-zinc-850"
                               title={g.isActive ? 'Disable Code' : 'Enable Code'}
                               disabled={isExpired}
                             >
-                              {g.isActive ? <ToggleRight className="h-4 w-4 text-indigo-400" /> : <ToggleLeft className="h-4 w-4 text-slate-500" />}
+                              {g.isActive ? <ToggleRight className="h-4 w-4 text-amber-400" /> : <ToggleLeft className="h-4 w-4 text-zinc-500" />}
                             </Button>
 
                             {/* Edit */}
@@ -327,7 +327,7 @@ export default function GiftCodesPage() {
                               onClick={() => handleEditClick(g)}
                               variant="outline"
                               size="icon"
-                              className="h-8 w-8 border-slate-800 bg-slate-950 text-slate-350 hover:bg-slate-850"
+                              className="h-8 w-8 border-zinc-800 bg-zinc-950 text-zinc-350 hover:bg-zinc-850"
                               title="Edit Code"
                             >
                               <Edit className="h-3.5 w-3.5" />
@@ -341,7 +341,7 @@ export default function GiftCodesPage() {
                               }}
                               variant="outline"
                               size="icon"
-                              className="h-8 w-8 border-slate-800 bg-slate-950 text-rose-455 hover:bg-rose-500/10 hover:border-rose-500/20"
+                              className="h-8 w-8 border-zinc-800 bg-zinc-950 text-rose-455 hover:bg-rose-500/10 hover:border-rose-500/20"
                               title="Delete Code"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -360,13 +360,13 @@ export default function GiftCodesPage() {
 
       {/* Code Creation Dialog */}
       <Dialog open={isFormOpen} onOpenChange={(val) => !val && resetForm()}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-md sm:max-w-md">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-md sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-indigo-400" />
+              <Sparkles className="h-5 w-5 text-amber-400" />
               {selectedCode ? 'Modify Promo Code' : 'Generate Gift Voucher'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Vouchers will grant credit rewards straight into user wallets upon code activation.
             </DialogDescription>
           </DialogHeader>
@@ -380,7 +380,7 @@ export default function GiftCodesPage() {
                   placeholder="NEWYEAR50"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 font-mono tracking-wider uppercase text-xs"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 font-mono tracking-wider uppercase text-xs"
                   required
                 />
               </div>
@@ -393,7 +393,7 @@ export default function GiftCodesPage() {
                   placeholder="50"
                   value={rewardAmount}
                   onChange={(e) => setRewardAmount(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 text-xs"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 text-xs"
                   required
                 />
               </div>
@@ -408,7 +408,7 @@ export default function GiftCodesPage() {
                   placeholder="200"
                   value={maxUsers}
                   onChange={(e) => setMaxUsers(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 text-xs"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 text-xs"
                   required
                 />
               </div>
@@ -420,7 +420,7 @@ export default function GiftCodesPage() {
                   type="date"
                   value={expiryDate}
                   onChange={(e) => setExpiryDate(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 text-xs text-left"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 text-xs text-left"
                   required
                 />
               </div>
@@ -431,14 +431,14 @@ export default function GiftCodesPage() {
                 type="button"
                 variant="outline"
                 onClick={resetForm}
-                className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={createMutation.isPending || updateMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs"
               >
                 {createMutation.isPending || updateMutation.isPending ? (
                   <>
@@ -456,10 +456,10 @@ export default function GiftCodesPage() {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-rose-455 font-bold">Delete Promo Voucher?</DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Confirm deleting coupon <strong>{selectedCode?.code}</strong>. This removes it from registry immediately.
             </DialogDescription>
           </DialogHeader>
@@ -469,7 +469,7 @@ export default function GiftCodesPage() {
               type="button"
               variant="outline"
               onClick={() => setIsDeleteOpen(false)}
-              className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+              className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
             >
               Cancel
             </Button>

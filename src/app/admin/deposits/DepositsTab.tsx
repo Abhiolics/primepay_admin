@@ -198,8 +198,8 @@ export default function DepositManagementPage() {
   if (isLoading) {
     return (
       <div className="flex h-60 flex-col items-center justify-center gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-        <p className="text-sm text-slate-400">Loading UI Layout...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+        <p className="text-sm text-zinc-400">Loading UI Layout...</p>
       </div>
     );
   }
@@ -209,51 +209,51 @@ export default function DepositManagementPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white">Deposit Inflows</h1>
-          <p className="text-slate-400 text-sm">Verify screenshots of bank transfers and UPI receipts submitted by users to purchase membership plans.</p>
+          <p className="text-zinc-400 text-sm">Verify screenshots of bank transfers and UPI receipts submitted by users to purchase membership plans.</p>
         </div>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="border-slate-800 bg-slate-900 text-slate-400">
-          <TabsTrigger value="all" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white">All Deposits</TabsTrigger>
+        <TabsList className="border-zinc-800 bg-zinc-900 text-zinc-400">
+          <TabsTrigger value="all" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white">All Deposits</TabsTrigger>
           <TabsTrigger value="pending" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">Pending Requests</TabsTrigger>
           <TabsTrigger value="approved" className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white">Approved</TabsTrigger>
           <TabsTrigger value="rejected" className="data-[state=active]:bg-rose-650 data-[state=active]:text-white">Rejected</TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="mt-6">
-          <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+          <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
             <CardContent className="p-0">
               {isLoading ? (
                 <div className="flex h-60 flex-col items-center justify-center gap-4">
-                  <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-                  <p className="text-sm text-slate-400">Loading incoming deposits log...</p>
+                  <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+                  <p className="text-sm text-zinc-400">Loading incoming deposits log...</p>
                 </div>
               ) : isError ? (
                 <div className="py-20 text-center text-rose-400 text-sm">
                   Failed to load deposits: {error instanceof Error ? error.message : 'Unknown error'}
                 </div>
               ) : getFilteredDeposits().length === 0 ? (
-                <div className="py-20 text-center text-slate-500 text-sm">
+                <div className="py-20 text-center text-zinc-500 text-sm">
                   No deposits found in this category.
                 </div>
               ) : (
                 <>
                   <div className="overflow-x-auto relative">
                     {isFetching && (
-                      <div className="absolute inset-0 bg-slate-950/20 backdrop-blur-[1px] z-10 flex items-center justify-center">
-                        <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+                      <div className="absolute inset-0 bg-zinc-950/20 backdrop-blur-[1px] z-10 flex items-center justify-center">
+                        <Loader2 className="h-6 w-6 animate-spin text-amber-500" />
                       </div>
                     )}
                     <Table>
-                    <TableHeader className="border-slate-800 bg-slate-950/45">
-                      <TableRow className="border-slate-850 hover:bg-transparent">
-                        <TableHead className="text-slate-400 font-semibold py-3.5">User Details</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5">Plan Selection</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5">Transaction Reference</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Amount</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Status</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Action</TableHead>
+                    <TableHeader className="border-zinc-800 bg-zinc-950/45">
+                      <TableRow className="border-zinc-850 hover:bg-transparent">
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">User Details</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">Plan Selection</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">Transaction Reference</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Amount</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">Status</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Action</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -263,20 +263,20 @@ export default function DepositManagementPage() {
                         const userEmail = d.user?.email || 'user@example.com';
                         
                         return (
-                          <TableRow key={depositId} className="border-slate-850 hover:bg-slate-900/20 transition-colors">
+                          <TableRow key={depositId} className="border-zinc-850 hover:bg-zinc-900/20 transition-colors">
                             <TableCell className="font-medium">
                               <div className="flex flex-col">
-                                <span className="text-sm font-semibold text-slate-200">{userName}</span>
-                                <span className="text-[11px] text-slate-500 mt-0.5">{userEmail}</span>
+                                <span className="text-sm font-semibold text-zinc-200">{userName}</span>
+                                <span className="text-[11px] text-zinc-500 mt-0.5">{userEmail}</span>
                               </div>
                             </TableCell>
-                            <TableCell className="text-slate-350 text-xs">
+                            <TableCell className="text-zinc-350 text-xs">
                               <div className="flex items-center gap-1.5 font-mono text-[11px]">
-                                <Layers className="h-3.5 w-3.5 text-indigo-450 shrink-0" />
+                                <Layers className="h-3.5 w-3.5 text-amber-450 shrink-0" />
                                 {d.planId ? `Plan ID: ${d.planId}` : 'N/A'}
                               </div>
                             </TableCell>
-                            <TableCell className="text-slate-300 font-mono text-xs">{d.transactionRef}</TableCell>
+                            <TableCell className="text-zinc-300 font-mono text-xs">{d.transactionRef}</TableCell>
                             <TableCell className="text-right font-bold text-white text-sm">
                               ₹{d.amount.toLocaleString('en-IN')}
                             </TableCell>
@@ -290,7 +290,7 @@ export default function DepositManagementPage() {
                                   }}
                                   size="sm"
                                   variant="outline"
-                                  className="h-8 border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-850 hover:text-white gap-1 text-xs"
+                                  className="h-8 border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-850 hover:text-white gap-1 text-xs"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
                                   Inspect Proof
@@ -331,8 +331,8 @@ export default function DepositManagementPage() {
                 </div>
                 {/* Pagination Controls */}
                 {deposits.length > 0 && (
-                  <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950/45 px-4 py-3">
-                    <div className="text-sm text-slate-400">
+                  <div className="flex items-center justify-between border-t border-zinc-800 bg-zinc-950/45 px-4 py-3">
+                    <div className="text-sm text-zinc-400">
                       Showing <span className="font-medium text-white">{(pagination.page - 1) * pagination.limit + 1}</span> to <span className="font-medium text-white">{Math.min(pagination.page * pagination.limit, pagination.total)}</span> of <span className="font-medium text-white">{pagination.total}</span> deposits
                     </div>
                     <div className="flex items-center gap-2">
@@ -341,11 +341,11 @@ export default function DepositManagementPage() {
                         size="sm"
                         onClick={() => handlePageChange(Math.max(1, pagination.page - 1))}
                         disabled={pagination.page <= 1}
-                        className="border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-900 hover:text-white"
+                        className="border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900 hover:text-white"
                       >
                         Previous
                       </Button>
-                      <div className="text-sm text-slate-400 mx-2">
+                      <div className="text-sm text-zinc-400 mx-2">
                         Page {pagination.page} of {pagination.pages}
                       </div>
                       <Button
@@ -353,7 +353,7 @@ export default function DepositManagementPage() {
                         size="sm"
                         onClick={() => handlePageChange(Math.min(pagination.pages, pagination.page + 1))}
                         disabled={pagination.page >= pagination.pages}
-                        className="border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-900 hover:text-white"
+                        className="border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900 hover:text-white"
                       >
                         Next
                       </Button>
@@ -369,20 +369,20 @@ export default function DepositManagementPage() {
 
       {/* Lightbox / Proof inspection Modal */}
       <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-2xl sm:max-w-2xl">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-2xl sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg">
-              <FileCheck className="h-5 w-5 text-indigo-400" />
+              <FileCheck className="h-5 w-5 text-amber-400" />
               Receipt Verification
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Verify details for transaction reference code: <strong>{selectedDeposit?.transactionRef}</strong>
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
             {/* Image Box */}
-            <div className="relative flex flex-col items-center justify-center border border-slate-800 bg-slate-950 rounded-xl overflow-hidden p-2 group h-72">
+            <div className="relative flex flex-col items-center justify-center border border-zinc-800 bg-zinc-950 rounded-xl overflow-hidden p-2 group h-72">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedDeposit?.paymentProof}
@@ -393,7 +393,7 @@ export default function DepositManagementPage() {
                 href={selectedDeposit?.paymentProof} 
                 target="_blank" 
                 rel="noreferrer" 
-                className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-900 px-3 py-1.5 text-[11px] font-semibold border border-slate-800 text-indigo-400 backdrop-blur-md shadow-lg"
+                className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-900 px-3 py-1.5 text-[11px] font-semibold border border-zinc-800 text-amber-400 backdrop-blur-md shadow-lg"
               >
                 Open Original <ExternalLink className="h-3 w-3" />
               </a>
@@ -402,36 +402,36 @@ export default function DepositManagementPage() {
             {/* Info details */}
             <div className="flex flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <div className="rounded-lg bg-slate-950/40 border border-slate-850 p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-xs border-b border-slate-900 pb-1.5">
-                    <span className="text-slate-500">Applicant:</span>
-                    <span className="text-slate-300 font-semibold">{selectedDeposit?.user?.fullName || 'Sandbox User'}</span>
+                <div className="rounded-lg bg-zinc-950/40 border border-zinc-850 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-xs border-b border-zinc-900 pb-1.5">
+                    <span className="text-zinc-500">Applicant:</span>
+                    <span className="text-zinc-300 font-semibold">{selectedDeposit?.user?.fullName || 'Sandbox User'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-xs border-b border-slate-900 pb-1.5">
-                    <span className="text-slate-500">Declared Amount:</span>
+                  <div className="flex items-center justify-between text-xs border-b border-zinc-900 pb-1.5">
+                    <span className="text-zinc-500">Declared Amount:</span>
                     <span className="text-emerald-400 font-bold">₹{selectedDeposit?.amount?.toLocaleString('en-IN')}</span>
                   </div>
-                  <div className="flex items-center justify-between text-xs border-b border-slate-900 pb-1.5">
-                    <span className="text-slate-500">Declared Reference:</span>
-                    <span className="font-mono text-slate-350">{selectedDeposit?.transactionRef}</span>
+                  <div className="flex items-center justify-between text-xs border-b border-zinc-900 pb-1.5">
+                    <span className="text-zinc-500">Declared Reference:</span>
+                    <span className="font-mono text-zinc-350">{selectedDeposit?.transactionRef}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Submitted On:</span>
-                    <span className="text-slate-405 flex items-center gap-1">
-                      <Calendar className="h-3 w-3 text-slate-550" />
+                    <span className="text-zinc-500">Submitted On:</span>
+                    <span className="text-zinc-405 flex items-center gap-1">
+                      <Calendar className="h-3 w-3 text-zinc-550" />
                       {selectedDeposit?.createdAt ? new Date(selectedDeposit.createdAt).toLocaleString() : 'Just now'}
                     </span>
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-slate-950/20 border border-slate-850/60 p-3 text-[11px] text-slate-400 leading-relaxed">
+                <div className="rounded-lg bg-zinc-950/20 border border-zinc-850/60 p-3 text-[11px] text-zinc-400 leading-relaxed">
                   Verify that the amount shown on the screenshot matches the declared amount, and the transaction reference identifier exists and matches your business ledger.
                 </div>
               </div>
 
               {/* Action states inside Modal */}
               {selectedDeposit?.status === 'pending' && (
-                <div className="flex gap-3 pt-4 border-t border-slate-850">
+                <div className="flex gap-3 pt-4 border-t border-zinc-850">
                   <Button
                     onClick={() => {
                       setIsRejectOpen(true);
@@ -466,10 +466,10 @@ export default function DepositManagementPage() {
 
       {/* Reject Confirmation Dialog */}
       <Dialog open={isRejectOpen} onOpenChange={setIsRejectOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-rose-450 font-bold">Reject Deposit Request?</DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Confirming this will mark the user&apos;s deposit as rejected. Let them know why.
             </DialogDescription>
           </DialogHeader>
@@ -482,7 +482,7 @@ export default function DepositManagementPage() {
                 placeholder="Payment proof is unclear, or reference code does not match bank records."
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 resize-none h-20 text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 resize-none h-20 text-xs"
                 required
               />
             </div>
@@ -492,7 +492,7 @@ export default function DepositManagementPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setIsRejectOpen(false)}
-                className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>

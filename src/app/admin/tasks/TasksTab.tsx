@@ -275,23 +275,23 @@ export default function TasksPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white">Tasks & Audits</h1>
-          <p className="text-slate-400 text-sm">Create micro-tasks for users to perform and audit submitted screenshot proofs to distribute wallet rewards.</p>
+          <p className="text-zinc-400 text-sm">Create micro-tasks for users to perform and audit submitted screenshot proofs to distribute wallet rewards.</p>
         </div>
       </div>
 
       <Tabs value={activeView} onValueChange={setActiveView} className="w-full">
-        <TabsList className="border-slate-800 bg-slate-900 text-slate-400">
-          <TabsTrigger value="manager" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white">Tasks Directory</TabsTrigger>
-          <TabsTrigger value="submissions" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white">Audit Submissions</TabsTrigger>
+        <TabsList className="border-zinc-800 bg-zinc-900 text-zinc-400">
+          <TabsTrigger value="manager" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white">Tasks Directory</TabsTrigger>
+          <TabsTrigger value="submissions" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white">Audit Submissions</TabsTrigger>
         </TabsList>
 
         {/* Manager View */}
         <TabsContent value="manager" className="mt-6 space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-semibold text-slate-350">System Task Templates</h2>
+            <h2 className="text-lg font-semibold text-zinc-350">System Task Templates</h2>
             <Button 
               onClick={() => setIsFormOpen(true)}
-              className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 size-sm h-9"
+              className="bg-amber-650 hover:bg-amber-550 text-white font-semibold gap-1.5 size-sm h-9"
             >
               <Plus className="h-4 w-4" />
               Add Task
@@ -300,15 +300,15 @@ export default function TasksPage() {
 
           {isTasksLoading ? (
             <div className="flex h-60 flex-col items-center justify-center gap-4">
-              <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-              <p className="text-sm text-slate-400">Loading task inventory...</p>
+              <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+              <p className="text-sm text-zinc-400">Loading task inventory...</p>
             </div>
           ) : isTasksError ? (
             <div className="py-20 text-center border border-dashed border-rose-500/20 rounded-xl bg-rose-500/5 text-rose-400 text-sm">
               Failed to load tasks: {tasksError instanceof Error ? tasksError.message : 'Unknown error'}
             </div>
           ) : tasks.length === 0 ? (
-            <div className="py-20 text-center border border-dashed border-slate-800 rounded-xl bg-slate-900/10 text-slate-500">
+            <div className="py-20 text-center border border-dashed border-zinc-800 rounded-xl bg-zinc-900/10 text-zinc-500">
               No tasks configured. Click &quot;Add Task&quot; to build micro-tasks.
             </div>
           ) : (
@@ -318,7 +318,7 @@ export default function TasksPage() {
                 return (
                   <Card 
                     key={taskId} 
-                    className={`flex flex-col justify-between border-slate-800 bg-slate-900/30 backdrop-blur-xl shadow-lg hover:border-slate-700/80 transition-all ${
+                    className={`flex flex-col justify-between border-zinc-800 bg-zinc-900/30 backdrop-blur-xl shadow-lg hover:border-zinc-700/80 transition-all ${
                       !task.isActive && 'opacity-65'
                     }`}
                   >
@@ -329,31 +329,31 @@ export default function TasksPage() {
                             Active Task
                           </Badge>
                         ) : (
-                          <Badge variant="secondary" className="bg-slate-800 text-slate-400">
+                          <Badge variant="secondary" className="bg-zinc-800 text-zinc-400">
                             Inactive
                           </Badge>
                         )}
-                        <span className="text-xs text-slate-500 font-mono">ID: {taskId.slice(-6)}</span>
+                        <span className="text-xs text-zinc-500 font-mono">ID: {taskId.slice(-6)}</span>
                       </div>
                       <CardTitle className="text-base font-bold text-white mt-3">{task.title}</CardTitle>
-                      <CardDescription className="text-slate-405 text-xs line-clamp-2 mt-1">
+                      <CardDescription className="text-zinc-405 text-xs line-clamp-2 mt-1">
                         {task.description || 'No description provided'}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="py-2">
-                      <div className="flex items-center gap-2 bg-indigo-500/5 border border-indigo-500/15 rounded-lg px-3 py-2 text-indigo-400">
+                      <div className="flex items-center gap-2 bg-amber-500/5 border border-amber-500/15 rounded-lg px-3 py-2 text-amber-400">
                         <Coins className="h-4 w-4 shrink-0" />
                         <span className="text-xs font-semibold">Reward:</span>
                         <span className="text-sm font-bold text-white">₹{task.rewardAmount}</span>
                       </div>
                     </CardContent>
-                    <CardFooter className="flex gap-2 pt-4 border-t border-slate-850/60 mt-4">
+                    <CardFooter className="flex gap-2 pt-4 border-t border-zinc-850/60 mt-4">
                       {/* Toggle status */}
                       <Button
                         onClick={() => toggleMutation.mutate(taskId)}
                         variant="outline"
                         size="sm"
-                        className="flex-1 border-slate-800 bg-slate-950/50 text-slate-350 hover:bg-slate-850"
+                        className="flex-1 border-zinc-800 bg-zinc-950/50 text-zinc-350 hover:bg-zinc-850"
                       >
                         {task.isActive ? (
                           <span className="flex items-center gap-1 text-[11px] text-amber-400">
@@ -371,7 +371,7 @@ export default function TasksPage() {
                         onClick={() => handleEditClick(task)}
                         variant="outline"
                         size="icon"
-                        className="border-slate-800 bg-slate-950/50 text-slate-350 hover:bg-slate-850"
+                        className="border-zinc-800 bg-zinc-950/50 text-zinc-350 hover:bg-zinc-850"
                         title="Edit Task"
                       >
                         <Edit className="h-3.5 w-3.5" />
@@ -385,7 +385,7 @@ export default function TasksPage() {
                         }}
                         variant="outline"
                         size="icon"
-                        className="border-slate-800 bg-slate-950/50 text-rose-455 hover:bg-rose-500/10 hover:border-rose-500/20"
+                        className="border-zinc-800 bg-zinc-950/50 text-rose-455 hover:bg-rose-500/10 hover:border-rose-500/20"
                         title="Delete Task"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -400,31 +400,31 @@ export default function TasksPage() {
 
         {/* Submissions View */}
         <TabsContent value="submissions" className="mt-6">
-          <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+          <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
             <CardContent className="p-0">
               {isSubmissionsLoading ? (
                 <div className="flex h-60 flex-col items-center justify-center gap-4">
-                  <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-                  <p className="text-sm text-slate-400">Loading submissions logs...</p>
+                  <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+                  <p className="text-sm text-zinc-400">Loading submissions logs...</p>
                 </div>
               ) : isSubmissionsError ? (
                 <div className="py-20 text-center text-rose-400 text-sm">
                   Failed to load submissions: {submissionsError instanceof Error ? submissionsError.message : 'Unknown error'}
                 </div>
               ) : submissions.length === 0 ? (
-                <div className="py-20 text-center text-slate-500 text-sm">
+                <div className="py-20 text-center text-zinc-500 text-sm">
                   No task claims submitted by users yet.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <Table>
-                    <TableHeader className="border-slate-800 bg-slate-950/45">
-                      <TableRow className="border-slate-850 hover:bg-transparent">
-                        <TableHead className="text-slate-400 font-semibold py-3.5">User Profile</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5">Task Title</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Reward (₹)</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Audit Status</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Audit Trigger</TableHead>
+                    <TableHeader className="border-zinc-800 bg-zinc-950/45">
+                      <TableRow className="border-zinc-850 hover:bg-transparent">
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">User Profile</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">Task Title</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">Reward (₹)</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">Audit Status</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Audit Trigger</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -436,14 +436,14 @@ export default function TasksPage() {
                         const taskReward = sub.taskId?.rewardAmount || 0;
 
                         return (
-                          <TableRow key={subId} className="border-slate-850 hover:bg-slate-900/20 transition-colors">
+                          <TableRow key={subId} className="border-zinc-850 hover:bg-zinc-900/20 transition-colors">
                             <TableCell className="font-medium">
                               <div className="flex flex-col">
-                                <span className="text-sm font-semibold text-slate-200">{userName}</span>
-                                <span className="text-[11px] text-slate-500 mt-0.5">{userEmail}</span>
+                                <span className="text-sm font-semibold text-zinc-200">{userName}</span>
+                                <span className="text-[11px] text-zinc-500 mt-0.5">{userEmail}</span>
                               </div>
                             </TableCell>
-                            <TableCell className="text-slate-300 text-sm font-semibold max-w-[200px] truncate">
+                            <TableCell className="text-zinc-300 text-sm font-semibold max-w-[200px] truncate">
                               {taskName}
                             </TableCell>
                             <TableCell className="text-center font-bold text-white font-mono text-xs">
@@ -459,7 +459,7 @@ export default function TasksPage() {
                                   }}
                                   size="sm"
                                   variant="outline"
-                                  className="h-8 border-slate-800 bg-slate-950 text-slate-350 hover:bg-slate-850 hover:text-white text-xs gap-1"
+                                  className="h-8 border-zinc-800 bg-zinc-950 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs gap-1"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
                                   Inspect Proof
@@ -503,13 +503,13 @@ export default function TasksPage() {
 
       {/* Task Creation Form Dialog */}
       <Dialog open={isFormOpen} onOpenChange={(val) => !val && resetForm()}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-md sm:max-w-md">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-md sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-indigo-400" />
+              <ClipboardList className="h-5 w-5 text-amber-400" />
               {selectedTask ? 'Edit Task Specifications' : 'Build Micro-Task'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Configure parameters of the task. Users will earn the specified reward upon approval.
             </DialogDescription>
           </DialogHeader>
@@ -523,7 +523,7 @@ export default function TasksPage() {
                   placeholder="Complete Profile Verification"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 text-xs"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 text-xs"
                   required
                 />
               </div>
@@ -536,7 +536,7 @@ export default function TasksPage() {
                   placeholder="25"
                   value={rewardAmount}
                   onChange={(e) => setRewardAmount(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 text-xs"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 text-xs"
                   required
                 />
               </div>
@@ -549,7 +549,7 @@ export default function TasksPage() {
                 placeholder="Give exact instructions. E.g. Go to settings, fill name/phone, upload profile photo. Upload screenshot of completed settings page."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 resize-none h-24 text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 resize-none h-24 text-xs"
                 required
               />
             </div>
@@ -559,14 +559,14 @@ export default function TasksPage() {
                 type="button"
                 variant="outline"
                 onClick={resetForm}
-                className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={createMutation.isPending || updateMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs"
               >
                 {createMutation.isPending || updateMutation.isPending ? (
                   <>
@@ -584,10 +584,10 @@ export default function TasksPage() {
 
       {/* Task Delete Confirmation Dialog */}
       <Dialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-rose-455 font-bold">Delete Task Template?</DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Confirm deleting <strong>{selectedTask?.title}</strong>. This removes the task and blocks any active submissions.
             </DialogDescription>
           </DialogHeader>
@@ -597,7 +597,7 @@ export default function TasksPage() {
               type="button"
               variant="outline"
               onClick={() => setIsDeleteOpen(false)}
-              className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+              className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
             >
               Cancel
             </Button>
@@ -626,20 +626,20 @@ export default function TasksPage() {
 
       {/* Task Submission Proof Viewer Dialog */}
       <Dialog open={isProofOpen} onOpenChange={setIsProofOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-xl sm:max-w-xl">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-xl sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-indigo-400" />
+              <ClipboardList className="h-5 w-5 text-amber-400" />
               Submission Proof Audit
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Verify claims for task: <strong>{selectedSubmission?.taskId?.title}</strong>
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3">
             {/* Image display */}
-            <div className="relative flex flex-col items-center justify-center border border-slate-800 bg-slate-950 rounded-xl overflow-hidden p-2 group h-64">
+            <div className="relative flex flex-col items-center justify-center border border-zinc-800 bg-zinc-950 rounded-xl overflow-hidden p-2 group h-64">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedSubmission?.proof}
@@ -650,7 +650,7 @@ export default function TasksPage() {
                 href={selectedSubmission?.proof} 
                 target="_blank" 
                 rel="noreferrer" 
-                className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-900 px-3 py-1.5 text-[10px] font-semibold border border-slate-805 text-indigo-450 backdrop-blur-md shadow-lg"
+                className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-900 px-3 py-1.5 text-[10px] font-semibold border border-zinc-805 text-amber-450 backdrop-blur-md shadow-lg"
               >
                 Original Image <ExternalLink className="h-3 w-3" />
               </a>
@@ -659,28 +659,28 @@ export default function TasksPage() {
             {/* Audit Details */}
             <div className="flex flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <div className="rounded-lg bg-slate-950/40 border border-slate-850 p-3.5 space-y-2 text-xs">
-                  <div className="flex justify-between border-b border-slate-900 pb-1.5">
-                    <span className="text-slate-500">Submitter:</span>
-                    <span className="text-slate-200 font-semibold">{selectedSubmission?.user?.fullName}</span>
+                <div className="rounded-lg bg-zinc-950/40 border border-zinc-850 p-3.5 space-y-2 text-xs">
+                  <div className="flex justify-between border-b border-zinc-900 pb-1.5">
+                    <span className="text-zinc-500">Submitter:</span>
+                    <span className="text-zinc-200 font-semibold">{selectedSubmission?.user?.fullName}</span>
                   </div>
-                  <div className="flex justify-between border-b border-slate-900 pb-1.5">
-                    <span className="text-slate-500">Reward Value:</span>
-                    <span className="text-indigo-400 font-bold">₹{selectedSubmission?.taskId?.rewardAmount}</span>
+                  <div className="flex justify-between border-b border-zinc-900 pb-1.5">
+                    <span className="text-zinc-500">Reward Value:</span>
+                    <span className="text-amber-400 font-bold">₹{selectedSubmission?.taskId?.rewardAmount}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Status:</span>
+                    <span className="text-zinc-500">Status:</span>
                     <span>{getStatusBadge(selectedSubmission?.status)}</span>
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-slate-950/20 border border-slate-850/60 p-3 text-[10px] text-slate-500 leading-relaxed">
+                <div className="rounded-lg bg-zinc-950/20 border border-zinc-850/60 p-3 text-[10px] text-zinc-500 leading-relaxed">
                   Verify the image carefully. Make sure the screenshot clearly represents successful execution of the task description before approving.
                 </div>
               </div>
 
               {selectedSubmission?.status === 'pending' && (
-                <div className="flex gap-2 pt-3 border-t border-slate-850">
+                <div className="flex gap-2 pt-3 border-t border-zinc-850">
                   <Button
                     onClick={() => rejectSubMutation.mutate(selectedSubmission._id || selectedSubmission.id)}
                     disabled={rejectSubMutation.isPending}

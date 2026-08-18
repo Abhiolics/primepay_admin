@@ -108,7 +108,7 @@ export default function DashboardPage() {
       value: `₹${(stats.totalWalletBalance ?? 0).toLocaleString('en-IN')}`,
       description: 'Combined wallet liabilities',
       icon: Coins,
-      color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/25',
+      color: 'text-amber-400 bg-amber-500/10 border-amber-500/25',
       href: '/admin?tab=users',
     },
     {
@@ -156,8 +156,8 @@ export default function DashboardPage() {
   if (!mounted || isLoading) {
     return (
       <div className="flex h-[60vh] flex-col items-center justify-center gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-        <p className="text-sm text-slate-400 font-medium">Aggregating system reports...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+        <p className="text-sm text-zinc-400 font-medium">Aggregating system reports...</p>
       </div>
     );
   }
@@ -177,16 +177,16 @@ export default function DashboardPage() {
       {/* Page Title */}
       <div className="flex flex-col gap-1.5">
         <h1 className="text-3xl font-extrabold tracking-tight text-white">Operations Dashboard</h1>
-        <p className="text-slate-400 text-sm">Real-time ledger overview, deposits validation, and system parameters control.</p>
+        <p className="text-zinc-400 text-sm">Real-time ledger overview, deposits validation, and system parameters control.</p>
       </div>
 
       {/* Grid Stats Cards */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {cardData.map((card, idx) => {
           const Content = (
-            <Card className="border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-xl">
+            <Card className="border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/80 transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-xl">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-xs font-semibold text-slate-400 tracking-wider uppercase">
+                <CardTitle className="text-xs font-semibold text-zinc-400 tracking-wider uppercase">
                   {card.title}
                 </CardTitle>
                 <div className={`flex h-9 w-9 items-center justify-center rounded-lg border ${card.color}`}>
@@ -195,8 +195,8 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-white tracking-tight">{card.value}</div>
-                <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                  <TrendingUp className="h-3 w-3 text-indigo-400 shrink-0" />
+                <p className="text-xs text-zinc-500 mt-1 flex items-center gap-1">
+                  <TrendingUp className="h-3 w-3 text-amber-400 shrink-0" />
                   {card.description}
                 </p>
               </CardContent>
@@ -216,10 +216,10 @@ export default function DashboardPage() {
       {/* Charts Grid */}
       <div className="grid gap-6 md:grid-cols-2">
         {/* Cashflow Chart */}
-        <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+        <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
           <CardHeader>
             <CardTitle className="text-base font-bold text-white">Cashflow Statements</CardTitle>
-            <CardDescription className="text-slate-500 text-xs">Comparison of monthly deposits vs withdrawals</CardDescription>
+            <CardDescription className="text-zinc-500 text-xs">Comparison of monthly deposits vs withdrawals</CardDescription>
           </CardHeader>
           <CardContent className="h-80">
             <ResponsiveContainer width="100%" height="100%">
@@ -247,10 +247,10 @@ export default function DashboardPage() {
         </Card>
 
         {/* Onboarding Chart */}
-        <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+        <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
           <CardHeader>
             <CardTitle className="text-base font-bold text-white">Daily Registration Trends</CardTitle>
-            <CardDescription className="text-slate-500 text-xs">Number of new user signups over the last week</CardDescription>
+            <CardDescription className="text-zinc-500 text-xs">Number of new user signups over the last week</CardDescription>
           </CardHeader>
           <CardContent className="h-80">
             <ResponsiveContainer width="100%" height="100%">

@@ -42,29 +42,29 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-4 selection:bg-indigo-500 selection:text-white">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 p-4 selection:bg-amber-500 selection:text-white">
       {/* Background radial glow */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-slate-950 to-slate-950" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/20 via-zinc-950 to-zinc-950" />
 
-      <Card className="w-full max-w-md border-slate-800/80 bg-slate-900/50 backdrop-blur-xl">
+      <Card className="w-full max-w-md border-zinc-800/80 bg-zinc-900/50 backdrop-blur-xl">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
               <UserPlus className="h-6 w-6" />
             </div>
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight text-white">Create Admin Account</CardTitle>
-          <CardDescription className="text-slate-400">
-            Sign up as an administrator for MDPay
+          <CardDescription className="text-zinc-400">
+            Sign up as an administrator for PrimePay
           </CardDescription>
         </CardHeader>
 
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="fullName" className="text-slate-300">Full Name</Label>
+              <Label htmlFor="fullName" className="text-zinc-300">Full Name</Label>
               <div className="relative">
-                <User className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                <User className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
                 <Input
                   id="fullName"
                   type="text"
@@ -72,15 +72,15 @@ export default function RegisterPage() {
                   value={formData.fullName}
                   onChange={handleChange}
                   required
-                  className="pl-10 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 focus-visible:ring-indigo-500"
+                  className="pl-10 border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-600 focus-visible:ring-amber-500"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-slate-300">Email Address</Label>
+              <Label htmlFor="email" className="text-zinc-300">Email Address</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                <Mail className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
                 <Input
                   id="email"
                   type="email"
@@ -88,15 +88,15 @@ export default function RegisterPage() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="pl-10 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 focus-visible:ring-indigo-500"
+                  className="pl-10 border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-600 focus-visible:ring-amber-500"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phoneNumber" className="text-slate-300">Phone Number</Label>
+              <Label htmlFor="phoneNumber" className="text-zinc-300">Phone Number</Label>
               <div className="relative">
-                <Phone className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                <Phone className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
                 <Input
                   id="phoneNumber"
                   type="tel"
@@ -104,15 +104,15 @@ export default function RegisterPage() {
                   value={formData.phoneNumber}
                   onChange={handleChange}
                   required
-                  className="pl-10 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 focus-visible:ring-indigo-500"
+                  className="pl-10 border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-600 focus-visible:ring-amber-500"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-slate-300">Password</Label>
+              <Label htmlFor="password" className="text-zinc-300">Password</Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                <Lock className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
                 <Input
                   id="password"
                   type="password"
@@ -120,7 +120,7 @@ export default function RegisterPage() {
                   value={formData.password}
                   onChange={handleChange}
                   required
-                  className="pl-10 border-slate-800 bg-slate-950 text-white placeholder:text-slate-600 focus-visible:ring-indigo-500"
+                  className="pl-10 border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-600 focus-visible:ring-amber-500"
                 />
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function RegisterPage() {
             <Button 
               type="submit" 
               disabled={isLoading} 
-              className="w-full bg-indigo-600 text-white hover:bg-indigo-500 transition-colors mt-2"
+              className="w-full bg-amber-600 text-white hover:bg-amber-500 transition-colors mt-2"
             >
               {isLoading ? (
                 <>
@@ -142,10 +142,10 @@ export default function RegisterPage() {
           </form>
         </CardContent>
 
-        <CardFooter className="flex flex-col space-y-4 border-t border-slate-800/60 pt-6 text-center">
-          <div className="text-sm text-slate-400">
+        <CardFooter className="flex flex-col space-y-4 border-t border-zinc-800/60 pt-6 text-center">
+          <div className="text-sm text-zinc-400">
             Already have an account?{' '}
-            <Link href="/auth/login" className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+            <Link href="/auth/login" className="font-semibold text-amber-400 hover:text-amber-300 transition-colors">
               Login here
             </Link>
           </div>

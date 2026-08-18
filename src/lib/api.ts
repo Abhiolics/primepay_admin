@@ -56,7 +56,11 @@ export const authApi = {
 
 export const adminApi = {
   getDashboard: () => apiClient.get('admin/dashboard'),
-  getUsers: (page: number = 1) => apiClient.get(`admin/users?page=${page}`),
+  getUsers: (page: number = 1, search: string = '') => {
+    let url = `admin/users?page=${page}`;
+    if (search) url += `&search=${encodeURIComponent(search)}`;
+    return apiClient.get(url);
+  },
   getUserDetails: (id: string) => apiClient.get(`admin/users/${id}`),
   blockUser: (id: string) => apiClient.patch(`admin/users/${id}/block`),
   unblockUser: (id: string) => apiClient.patch(`admin/users/${id}/unblock`),

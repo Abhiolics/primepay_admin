@@ -58,7 +58,7 @@ const fallbackSettings = {
   },
   upis: [
     { upiId: 'payee1@upi', payeeName: 'Sandeep Gupta', enabled: true },
-    { upiId: 'payee2@upi', payeeName: 'MDPay Services', enabled: false }
+    { upiId: 'payee2@upi', payeeName: 'PrimePay Services', enabled: false }
   ],
   contacts: [
     { _id: '6a267c8d0913d8ca8ada628b', type: 'whatsapp', label: 'Urgent Support', value: '9198140806' },
@@ -455,8 +455,8 @@ export default function SettingsPage() {
   if (isLoading) {
     return (
       <div className="flex h-[60vh] flex-col items-center justify-center gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-        <p className="text-sm text-slate-400">Loading system parameters...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+        <p className="text-sm text-zinc-400">Loading system parameters...</p>
       </div>
     );
   }
@@ -465,21 +465,21 @@ export default function SettingsPage() {
     <div className="space-y-8 animate-in fade-in duration-300">
       <div className="flex flex-col gap-1.5">
         <h1 className="text-3xl font-extrabold tracking-tight text-white">System Settings</h1>
-        <p className="text-slate-400 text-sm">Manage platform maintenance states, configure billing details, and update customer contact logs.</p>
+        <p className="text-zinc-400 text-sm">Manage platform maintenance states, configure billing details, and update customer contact logs.</p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="border-slate-800 bg-slate-900 text-slate-400">
-          <TabsTrigger value="app" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white gap-1.5">
+        <TabsList className="border-zinc-800 bg-zinc-900 text-zinc-400">
+          <TabsTrigger value="app" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white gap-1.5">
             <Settings className="h-4 w-4" /> App Controls
           </TabsTrigger>
-          <TabsTrigger value="billing" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white gap-1.5">
+          <TabsTrigger value="billing" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white gap-1.5">
             <Coins className="h-4 w-4" /> Payment Setup
           </TabsTrigger>
-          <TabsTrigger value="contacts" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white gap-1.5">
+          <TabsTrigger value="contacts" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white gap-1.5">
             <Phone className="h-4 w-4" /> Support Channels
           </TabsTrigger>
-          <TabsTrigger value="upi" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white gap-1.5">
+          <TabsTrigger value="upi" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white gap-1.5">
             <Wallet className="h-4 w-4" /> UPI Directory
           </TabsTrigger>
         </TabsList>
@@ -488,27 +488,27 @@ export default function SettingsPage() {
         <TabsContent value="app" className="mt-6 space-y-6">
           <div className="grid gap-6 md:grid-cols-2">
             {/* Maintenance Mode */}
-            <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
+            <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl">
               <form onSubmit={handleMaintenanceSave}>
                 <CardHeader>
                   <CardTitle className="text-base font-bold text-white flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-amber-500" />
                     Maintenance Mode
                   </CardTitle>
-                  <CardDescription className="text-slate-500 text-xs">
+                  <CardDescription className="text-zinc-500 text-xs">
                     Suspend user API activities. Admins bypass this setting automatically.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between rounded-lg border border-slate-850 bg-slate-950/45 p-3.5">
+                  <div className="flex items-center justify-between rounded-lg border border-zinc-850 bg-zinc-950/45 p-3.5">
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-sm font-semibold text-slate-200">Enable Maintenance</span>
-                      <span className="text-[10px] text-slate-550">Restricts user interfaces instantly</span>
+                      <span className="text-sm font-semibold text-zinc-200">Enable Maintenance</span>
+                      <span className="text-[10px] text-zinc-550">Restricts user interfaces instantly</span>
                     </div>
                     <Switch 
                       checked={mMode} 
                       onCheckedChange={setMMode} 
-                      className="data-[state=checked]:bg-indigo-600"
+                      className="data-[state=checked]:bg-amber-600"
                     />
                   </div>
 
@@ -518,17 +518,17 @@ export default function SettingsPage() {
                       id="mMessage"
                       value={mMessage}
                       onChange={(e) => setMMessage(e.target.value)}
-                      className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 h-24 text-xs resize-none"
+                      className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 h-24 text-xs resize-none"
                       disabled={!mMode}
                       required
                     />
                   </div>
                 </CardContent>
-                <CardFooter className="border-t border-slate-850/60 pt-4">
+                <CardFooter className="border-t border-zinc-850/60 pt-4">
                   <Button
                     type="submit"
                     disabled={maintenanceMutation.isPending}
-                    className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs ml-auto gap-1.5"
+                    className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs ml-auto gap-1.5"
                   >
                     {maintenanceMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     Save Config
@@ -538,27 +538,27 @@ export default function SettingsPage() {
             </Card>
 
             {/* Version control */}
-            <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
+            <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl">
               <form onSubmit={handleAppControlSave}>
                 <CardHeader>
                   <CardTitle className="text-base font-bold text-white flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-indigo-400" />
+                    <CheckCircle2 className="h-5 w-5 text-amber-400" />
                     App Version Controls
                   </CardTitle>
-                  <CardDescription className="text-slate-500 text-xs">
+                  <CardDescription className="text-zinc-500 text-xs">
                     Push forced upgrades to mobile or web client application shells.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between rounded-lg border border-slate-850 bg-slate-950/45 p-3.5">
+                  <div className="flex items-center justify-between rounded-lg border border-zinc-850 bg-zinc-950/45 p-3.5">
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-sm font-semibold text-slate-200">Force App Update</span>
-                      <span className="text-[10px] text-slate-550">Lock screen until update completes</span>
+                      <span className="text-sm font-semibold text-zinc-200">Force App Update</span>
+                      <span className="text-[10px] text-zinc-550">Lock screen until update completes</span>
                     </div>
                     <Switch 
                       checked={fUpdate} 
                       onCheckedChange={setFUpdate}
-                      className="data-[state=checked]:bg-indigo-600"
+                      className="data-[state=checked]:bg-amber-600"
                     />
                   </div>
 
@@ -569,7 +569,7 @@ export default function SettingsPage() {
                         id="cVersion"
                         value={cVersion}
                         onChange={(e) => setCVersion(e.target.value)}
-                        className="border-slate-800 bg-slate-950 text-white font-mono"
+                        className="border-zinc-800 bg-zinc-950 text-white font-mono"
                         required
                       />
                     </div>
@@ -579,17 +579,17 @@ export default function SettingsPage() {
                         id="uMessage"
                         value={uMessage}
                         onChange={(e) => setUMessage(e.target.value)}
-                        className="border-slate-800 bg-slate-950 text-white text-xs"
+                        className="border-zinc-800 bg-zinc-950 text-white text-xs"
                         required
                       />
                     </div>
                   </div>
                 </CardContent>
-                <CardFooter className="border-t border-slate-850/60 pt-4">
+                <CardFooter className="border-t border-zinc-850/60 pt-4">
                   <Button
                     type="submit"
                     disabled={appControlMutation.isPending}
-                    className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs ml-auto gap-1.5"
+                    className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs ml-auto gap-1.5"
                   >
                     {appControlMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     Update Version
@@ -604,32 +604,32 @@ export default function SettingsPage() {
         <TabsContent value="billing" className="mt-6 space-y-6">
           <div className="grid gap-6 md:grid-cols-2">
             {/* Card 1: UPI Gateway Configurations */}
-            <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
-              <CardHeader className="pb-4 border-b border-slate-850/60">
+            <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl">
+              <CardHeader className="pb-4 border-b border-zinc-850/60">
                 <div className="flex items-center justify-between">
                   <div className="flex flex-col gap-0.5">
                     <CardTitle className="text-base font-bold text-white flex items-center gap-2">
-                      <Wallet className="h-5 w-5 text-indigo-400" />
+                      <Wallet className="h-5 w-5 text-amber-400" />
                       UPI Payment VPAs
                     </CardTitle>
-                    <CardDescription className="text-slate-500 text-xs">
+                    <CardDescription className="text-zinc-500 text-xs">
                       Manage active UPI virtual payment addresses for user deposits.
                     </CardDescription>
                   </div>
                   <Switch 
                     checked={upiGlobalEnabled} 
                     onCheckedChange={handleUpiGlobalToggle}
-                    className="data-[state=checked]:bg-indigo-600"
+                    className="data-[state=checked]:bg-amber-600"
                   />
                 </div>
               </CardHeader>
               <CardContent className="pt-6 space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs text-slate-400">Configured handles:</span>
+                  <span className="text-xs text-zinc-400">Configured handles:</span>
                   <Button
                     type="button"
                     onClick={openUpiAdd}
-                    className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
+                    className="bg-amber-650 hover:bg-amber-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
                   >
                     <Plus className="h-4 w-4" /> Add UPI VPA
                   </Button>
@@ -637,35 +637,35 @@ export default function SettingsPage() {
 
                 {isPaymentMethodsLoading ? (
                   <div className="py-12 flex justify-center items-center">
-                    <Loader2 className="h-6 w-6 animate-spin text-indigo-550" />
+                    <Loader2 className="h-6 w-6 animate-spin text-amber-550" />
                   </div>
                 ) : upiMethods.length === 0 ? (
-                  <div className="py-8 text-center text-slate-550 text-xs italic border border-dashed border-slate-850 rounded-lg">
+                  <div className="py-8 text-center text-zinc-550 text-xs italic border border-dashed border-zinc-850 rounded-lg">
                     No UPI VPAs configured. Click "Add UPI VPA".
                   </div>
                 ) : (
-                  <div className="border border-slate-850 rounded-lg overflow-hidden bg-slate-950/20">
+                  <div className="border border-zinc-850 rounded-lg overflow-hidden bg-zinc-950/20">
                     <Table>
-                      <TableHeader className="bg-slate-950/40 border-b border-slate-850">
-                        <TableRow className="border-slate-850 hover:bg-transparent">
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pl-4">Payee</TableHead>
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2">UPI ID</TableHead>
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2 text-center">Status</TableHead>
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pr-4 text-right">Actions</TableHead>
+                      <TableHeader className="bg-zinc-950/40 border-b border-zinc-850">
+                        <TableRow className="border-zinc-850 hover:bg-transparent">
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2 pl-4">Payee</TableHead>
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2">UPI ID</TableHead>
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2 text-center">Status</TableHead>
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2 pr-4 text-right">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {upiMethods.map((pm: any) => {
                           const pmId = pm._id || pm.id;
                           return (
-                            <TableRow key={pmId} className="border-slate-850 hover:bg-slate-900/15 transition-colors">
+                            <TableRow key={pmId} className="border-zinc-850 hover:bg-zinc-900/15 transition-colors">
                               <TableCell className="py-2.5 pl-4 text-xs text-white font-semibold">{pm.upiPayeeName || pm.payeeName}</TableCell>
-                              <TableCell className="py-2.5 text-xs text-indigo-400 font-mono font-semibold truncate max-w-[120px]">{pm.upiId}</TableCell>
+                              <TableCell className="py-2.5 text-xs text-amber-400 font-mono font-semibold truncate max-w-[120px]">{pm.upiId}</TableCell>
                               <TableCell className="py-2.5 text-center">
                                 {pm.enabled ? (
                                   <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] px-1.5 py-0 font-bold">Active</Badge>
                                 ) : (
-                                  <Badge variant="secondary" className="bg-slate-800 text-slate-500 text-[9px] px-1.5 py-0 font-bold">Disabled</Badge>
+                                  <Badge variant="secondary" className="bg-zinc-800 text-zinc-500 text-[9px] px-1.5 py-0 font-bold">Disabled</Badge>
                                 )}
                               </TableCell>
                               <TableCell className="py-2.5 pr-4 text-right">
@@ -674,7 +674,7 @@ export default function SettingsPage() {
                                     type="button"
                                     variant="outline"
                                     onClick={() => openUpiEdit(pm)}
-                                    className="h-7 w-7 p-0 border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                                    className="h-7 w-7 p-0 border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white"
                                   >
                                     <Edit className="h-3.5 w-3.5" />
                                   </Button>
@@ -682,7 +682,7 @@ export default function SettingsPage() {
                                     type="button"
                                     variant="outline"
                                     onClick={() => deletePaymentMethodMutation.mutate(pmId)}
-                                    className="h-7 w-7 p-0 border-slate-850 text-rose-450 hover:bg-rose-500/10 hover:text-rose-400"
+                                    className="h-7 w-7 p-0 border-zinc-850 text-rose-450 hover:bg-rose-500/10 hover:text-rose-400"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </Button>
@@ -699,32 +699,32 @@ export default function SettingsPage() {
             </Card>
 
             {/* Card 2: Bank Account Configurations */}
-            <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
-              <CardHeader className="pb-4 border-b border-slate-850/60">
+            <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl">
+              <CardHeader className="pb-4 border-b border-zinc-850/60">
                 <div className="flex items-center justify-between">
                   <div className="flex flex-col gap-0.5">
                     <CardTitle className="text-base font-bold text-white flex items-center gap-2">
-                      <Building className="h-5 w-5 text-indigo-400" />
+                      <Building className="h-5 w-5 text-amber-400" />
                       Bank Account Details
                     </CardTitle>
-                    <CardDescription className="text-slate-500 text-xs">
+                    <CardDescription className="text-zinc-500 text-xs">
                       Manage bank transfer coordinates visible during user deposits.
                     </CardDescription>
                   </div>
                   <Switch 
                     checked={bankGlobalEnabled} 
                     onCheckedChange={handleBankGlobalToggle}
-                    className="data-[state=checked]:bg-indigo-600"
+                    className="data-[state=checked]:bg-amber-600"
                   />
                 </div>
               </CardHeader>
               <CardContent className="pt-6 space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs text-slate-400">Configured accounts:</span>
+                  <span className="text-xs text-zinc-400">Configured accounts:</span>
                   <Button
                     type="button"
                     onClick={openBankAdd}
-                    className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
+                    className="bg-amber-650 hover:bg-amber-550 text-white font-semibold gap-1.5 h-8 text-xs px-3"
                   >
                     <Plus className="h-4 w-4" /> Add Bank Account
                   </Button>
@@ -732,41 +732,41 @@ export default function SettingsPage() {
 
                 {isPaymentMethodsLoading ? (
                   <div className="py-12 flex justify-center items-center">
-                    <Loader2 className="h-6 w-6 animate-spin text-indigo-550" />
+                    <Loader2 className="h-6 w-6 animate-spin text-amber-550" />
                   </div>
                 ) : bankMethods.length === 0 ? (
-                  <div className="py-8 text-center text-slate-550 text-xs italic border border-dashed border-slate-850 rounded-lg">
+                  <div className="py-8 text-center text-zinc-550 text-xs italic border border-dashed border-zinc-850 rounded-lg">
                     No Bank Accounts configured. Click "Add Bank Account".
                   </div>
                 ) : (
-                  <div className="border border-slate-850 rounded-lg overflow-hidden bg-slate-950/20">
+                  <div className="border border-zinc-850 rounded-lg overflow-hidden bg-zinc-950/20">
                     <Table>
-                      <TableHeader className="bg-slate-950/40 border-b border-slate-850">
-                        <TableRow className="border-slate-850 hover:bg-transparent">
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pl-4">Holder / Bank</TableHead>
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2">Acc / IFSC</TableHead>
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2 text-center">Status</TableHead>
-                          <TableHead className="text-slate-400 font-semibold text-xs py-2 pr-4 text-right">Actions</TableHead>
+                      <TableHeader className="bg-zinc-950/40 border-b border-zinc-850">
+                        <TableRow className="border-zinc-850 hover:bg-transparent">
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2 pl-4">Holder / Bank</TableHead>
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2">Acc / IFSC</TableHead>
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2 text-center">Status</TableHead>
+                          <TableHead className="text-zinc-400 font-semibold text-xs py-2 pr-4 text-right">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {bankMethods.map((pm: any) => {
                           const pmId = pm._id || pm.id;
                           return (
-                            <TableRow key={pmId} className="border-slate-850 hover:bg-slate-900/15 transition-colors">
+                            <TableRow key={pmId} className="border-zinc-850 hover:bg-zinc-900/15 transition-colors">
                               <TableCell className="py-2.5 pl-4 text-xs font-semibold">
                                 <div className="text-white">{pm.accountHolderName || pm.accountHolder}</div>
-                                <div className="text-[10px] text-slate-550">{pm.bankName}</div>
+                                <div className="text-[10px] text-zinc-550">{pm.bankName}</div>
                               </TableCell>
                               <TableCell className="py-2.5 text-xs font-mono font-semibold">
-                                <div className="text-indigo-400">{pm.accountNumber}</div>
-                                <div className="text-[10px] text-slate-550">{pm.ifscCode || pm.ifsc}</div>
+                                <div className="text-amber-400">{pm.accountNumber}</div>
+                                <div className="text-[10px] text-zinc-550">{pm.ifscCode || pm.ifsc}</div>
                               </TableCell>
                               <TableCell className="py-2.5 text-center">
                                 {pm.enabled ? (
                                   <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] px-1.5 py-0 font-bold">Active</Badge>
                                 ) : (
-                                  <Badge variant="secondary" className="bg-slate-800 text-slate-500 text-[9px] px-1.5 py-0 font-bold">Disabled</Badge>
+                                  <Badge variant="secondary" className="bg-zinc-800 text-zinc-500 text-[9px] px-1.5 py-0 font-bold">Disabled</Badge>
                                 )}
                               </TableCell>
                               <TableCell className="py-2.5 pr-4 text-right">
@@ -775,7 +775,7 @@ export default function SettingsPage() {
                                     type="button"
                                     variant="outline"
                                     onClick={() => openBankEdit(pm)}
-                                    className="h-7 w-7 p-0 border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                                    className="h-7 w-7 p-0 border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white"
                                   >
                                     <Edit className="h-3.5 w-3.5" />
                                   </Button>
@@ -783,7 +783,7 @@ export default function SettingsPage() {
                                     type="button"
                                     variant="outline"
                                     onClick={() => deletePaymentMethodMutation.mutate(pmId)}
-                                    className="h-7 w-7 p-0 border-slate-850 text-rose-455 hover:bg-rose-500/10 hover:text-rose-400"
+                                    className="h-7 w-7 p-0 border-zinc-850 text-rose-455 hover:bg-rose-500/10 hover:text-rose-400"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </Button>
@@ -804,10 +804,10 @@ export default function SettingsPage() {
         {/* Tab 3: Support Contacts */}
         <TabsContent value="contacts" className="mt-6 space-y-6">
           <div className="flex justify-between items-center">
-            <h2 className="text-sm font-semibold text-slate-350">Platform Support Lines</h2>
+            <h2 className="text-sm font-semibold text-zinc-350">Platform Support Lines</h2>
             <Button
               onClick={() => setIsContactFormOpen(true)}
-              className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold gap-1.5 size-sm h-9 text-xs"
+              className="bg-amber-650 hover:bg-amber-550 text-white font-semibold gap-1.5 size-sm h-9 text-xs"
             >
               <Plus className="h-4 w-4" /> Add Line
             </Button>
@@ -817,27 +817,27 @@ export default function SettingsPage() {
             {contacts.map((contact: any) => {
               const cid = contact._id || contact.id;
               return (
-                <Card key={cid} className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
+                <Card key={cid} className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl">
                   <CardHeader className="pb-3 flex flex-row items-center justify-between">
                     <div className="flex flex-col gap-0.5">
                       <CardTitle className="text-sm font-bold text-white capitalize">{contact.label}</CardTitle>
-                      <CardDescription className="text-[10px] text-slate-500 uppercase tracking-wider">{contact.type}</CardDescription>
+                      <CardDescription className="text-[10px] text-zinc-500 uppercase tracking-wider">{contact.type}</CardDescription>
                     </div>
-                    <Badge variant="outline" className="bg-indigo-500/5 text-indigo-400 border-indigo-500/15 text-[10px] font-mono select-none">
+                    <Badge variant="outline" className="bg-amber-500/5 text-amber-400 border-amber-500/15 text-[10px] font-mono select-none">
                       {contact.type === 'whatsapp' ? 'Phone Line' : 'Redirect Link'}
                     </Badge>
                   </CardHeader>
                   <CardContent>
-                    <div className="rounded-lg bg-slate-950/45 border border-slate-850/60 p-3.5 font-mono text-xs text-slate-250 truncate">
+                    <div className="rounded-lg bg-zinc-950/45 border border-zinc-850/60 p-3.5 font-mono text-xs text-zinc-250 truncate">
                       {contact.value}
                     </div>
                   </CardContent>
-                  <CardFooter className="flex gap-2 border-t border-slate-850/60 pt-3 mt-1.5">
+                  <CardFooter className="flex gap-2 border-t border-zinc-850/60 pt-3 mt-1.5">
                     <Button
                       onClick={() => openContactEdit(contact)}
                       variant="outline"
                       size="sm"
-                      className="flex-1 h-8 border-slate-800 bg-slate-950 text-slate-350 hover:bg-slate-850 hover:text-white text-xs gap-1.5"
+                      className="flex-1 h-8 border-zinc-800 bg-zinc-950 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs gap-1.5"
                     >
                       <Edit className="h-3.5 w-3.5" /> Edit
                     </Button>
@@ -845,7 +845,7 @@ export default function SettingsPage() {
                       onClick={() => deleteContactMutation.mutate(cid)}
                       variant="outline"
                       size="sm"
-                      className="border-slate-850 text-rose-400 hover:bg-rose-500/10 hover:text-rose-350 hover:border-rose-500/20 text-xs gap-1.5 px-3"
+                      className="border-zinc-850 text-rose-400 hover:bg-rose-500/10 hover:text-rose-350 hover:border-rose-500/20 text-xs gap-1.5 px-3"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -858,14 +858,14 @@ export default function SettingsPage() {
 
         {/* Tab 4: UPI Directory */}
         <TabsContent value="upi" className="mt-6">
-          <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-slate-800 pb-4">
+          <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-zinc-800 pb-4">
               <div>
                 <CardTitle className="text-base font-bold text-white flex items-center gap-2">
-                  <Wallet className="h-5 w-5 text-indigo-400" />
+                  <Wallet className="h-5 w-5 text-amber-400" />
                   Global UPI Directory
                 </CardTitle>
-                <CardDescription className="text-slate-500 text-xs">
+                <CardDescription className="text-zinc-500 text-xs">
                   Review and audit registered UPI handles across all client wallets.
                 </CardDescription>
               </div>
@@ -874,7 +874,7 @@ export default function SettingsPage() {
                 size="sm"
                 onClick={() => refetchUpis()}
                 disabled={isUpiLoading}
-                className="border-slate-850 bg-slate-950/40 text-slate-400 hover:text-white text-xs"
+                className="border-zinc-850 bg-zinc-950/40 text-zinc-400 hover:text-white text-xs"
               >
                 <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isUpiLoading ? 'animate-spin' : ''}`} />
                 Refresh
@@ -883,8 +883,8 @@ export default function SettingsPage() {
             <CardContent className="p-0">
               {isUpiLoading ? (
                 <div className="flex h-60 flex-col items-center justify-center gap-4">
-                  <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-                  <p className="text-sm text-slate-400">Loading UPI directory...</p>
+                  <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+                  <p className="text-sm text-zinc-400">Loading UPI directory...</p>
                 </div>
               ) : isUpiError ? (
                 <div className="flex h-60 flex-col items-center justify-center gap-2 text-rose-455 p-6 text-center">
@@ -893,19 +893,19 @@ export default function SettingsPage() {
                   <p className="text-xs text-rose-500/80">{upiError instanceof Error ? upiError.message : 'Unknown error'}</p>
                 </div>
               ) : upiList.length === 0 ? (
-                <div className="py-20 text-center text-slate-500 text-sm">
+                <div className="py-20 text-center text-zinc-500 text-sm">
                   No user UPI accounts registered on the platform.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <Table>
-                    <TableHeader className="bg-slate-950/20 border-b border-slate-800">
-                      <TableRow className="border-slate-850 hover:bg-transparent">
-                        <TableHead className="text-slate-400 font-semibold text-xs py-3.5 pl-6">Owner Name</TableHead>
-                        <TableHead className="text-slate-400 font-semibold text-xs py-3.5">UPI Address / VPA</TableHead>
-                        <TableHead className="text-slate-400 font-semibold text-xs py-3.5">Owner User Account</TableHead>
-                        <TableHead className="text-slate-400 font-semibold text-xs py-3.5">Priority</TableHead>
-                        <TableHead className="text-slate-400 font-semibold text-xs py-3.5 pr-6 text-right">Created At</TableHead>
+                    <TableHeader className="bg-zinc-950/20 border-b border-zinc-800">
+                      <TableRow className="border-zinc-850 hover:bg-transparent">
+                        <TableHead className="text-zinc-400 font-semibold text-xs py-3.5 pl-6">Owner Name</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold text-xs py-3.5">UPI Address / VPA</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold text-xs py-3.5">Owner User Account</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold text-xs py-3.5">Priority</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold text-xs py-3.5 pr-6 text-right">Created At</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -915,16 +915,16 @@ export default function SettingsPage() {
                         const userFullName = upi.userId?.fullName || upi.user?.fullName || 'Client User';
 
                         return (
-                          <TableRow key={upiIdVal} className="border-slate-850 hover:bg-slate-850/20">
+                          <TableRow key={upiIdVal} className="border-zinc-850 hover:bg-zinc-850/20">
                             <TableCell className="py-3.5 pl-6 font-medium text-white text-sm">
                               {upi.accountHolderName || 'N/A'}
                             </TableCell>
-                            <TableCell className="py-3.5 font-mono text-indigo-400 text-sm">
+                            <TableCell className="py-3.5 font-mono text-amber-400 text-sm">
                               {upi.upiId}
                             </TableCell>
                             <TableCell className="py-3.5">
                               <div className="text-white text-xs font-semibold">{userFullName}</div>
-                              <div className="text-slate-500 text-xs">{userEmail}</div>
+                              <div className="text-zinc-500 text-xs">{userEmail}</div>
                             </TableCell>
                             <TableCell className="py-3.5">
                               {upi.isPrimary ? (
@@ -932,12 +932,12 @@ export default function SettingsPage() {
                                   Primary
                                 </Badge>
                               ) : (
-                                <Badge variant="secondary" className="bg-slate-800 text-slate-400 text-[10px] px-2 py-0.5">
+                                <Badge variant="secondary" className="bg-zinc-800 text-zinc-400 text-[10px] px-2 py-0.5">
                                   Secondary
                                 </Badge>
                               )}
                             </TableCell>
-                            <TableCell className="py-3.5 pr-6 text-right text-xs text-slate-500 font-mono">
+                            <TableCell className="py-3.5 pr-6 text-right text-xs text-zinc-500 font-mono">
                               {upi.createdAt ? new Date(upi.createdAt).toLocaleString('en-IN') : 'Just now'}
                             </TableCell>
                           </TableRow>
@@ -954,13 +954,13 @@ export default function SettingsPage() {
 
       {/* Contact Form Dialog */}
       <Dialog open={isContactFormOpen} onOpenChange={(val) => !val && closeContactForm()}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Phone className="h-5 w-5 text-indigo-400" />
+              <Phone className="h-5 w-5 text-amber-400" />
               {editingContact ? 'Edit Support Line' : 'Add Support Channel'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Vouchers and lines will show up in the customer support pages.
             </DialogDescription>
           </DialogHeader>
@@ -972,11 +972,11 @@ export default function SettingsPage() {
                 id="cType"
                 value={cType}
                 onChange={(e) => setCType(e.target.value)}
-                className="w-full rounded-md border border-slate-800 bg-slate-950 text-white px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full rounded-md border border-zinc-800 bg-zinc-950 text-white px-3 py-2 text-xs focus:ring-2 focus:ring-amber-500 outline-none"
               >
-                <option value="whatsapp" className="bg-slate-900 text-white">WhatsApp Direct Number</option>
-                <option value="support" className="bg-slate-900 text-white">Support URL Link</option>
-                <option value="email" className="bg-slate-900 text-white">Support Email Address</option>
+                <option value="whatsapp" className="bg-zinc-900 text-white">WhatsApp Direct Number</option>
+                <option value="support" className="bg-zinc-900 text-white">Support URL Link</option>
+                <option value="email" className="bg-zinc-900 text-white">Support Email Address</option>
               </select>
             </div>
 
@@ -987,7 +987,7 @@ export default function SettingsPage() {
                 placeholder="Urgent WhatsApp Help / Customer Desk"
                 value={cLabel}
                 onChange={(e) => setCLabel(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs"
                 required
               />
             </div>
@@ -996,10 +996,10 @@ export default function SettingsPage() {
               <Label htmlFor="cValue">Connection Endpoint (Link/Number)</Label>
               <Input
                 id="cValue"
-                placeholder="9198140806 / https://help.mdpay.info"
+                placeholder="9198140806 / https://help.primepay.info"
                 value={cValue}
                 onChange={(e) => setCValue(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs font-mono"
                 required
               />
             </div>
@@ -1009,14 +1009,14 @@ export default function SettingsPage() {
                 type="button"
                 variant="outline"
                 onClick={closeContactForm}
-                className="border-slate-800 text-slate-355 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-355 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={addContactMutation.isPending || updateContactMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs"
               >
                 {addContactMutation.isPending || updateContactMutation.isPending ? (
                   <>
@@ -1034,13 +1034,13 @@ export default function SettingsPage() {
 
       {/* Merchant UPI Configuration Dialog */}
       <Dialog open={isUpiConfigFormOpen} onOpenChange={(val) => !val && closeUpiConfigForm()}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Wallet className="h-5 w-5 text-indigo-400" />
+              <Wallet className="h-5 w-5 text-amber-400" />
               {editingUpiMethod ? 'Edit Merchant UPI VPA' : 'Add Merchant UPI VPA'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Configure deposit virtual payment addresses for client transactions.
             </DialogDescription>
           </DialogHeader>
@@ -1050,10 +1050,10 @@ export default function SettingsPage() {
               <Label htmlFor="upiPayeeName">Payee Name</Label>
               <Input
                 id="upiPayeeName"
-                placeholder="e.g. MDPay Services Ltd"
+                placeholder="e.g. PrimePay Services Ltd"
                 value={upiPayeeName}
                 onChange={(e) => setUpiPayeeName(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs"
                 required
               />
             </div>
@@ -1062,23 +1062,23 @@ export default function SettingsPage() {
               <Label htmlFor="upiId">UPI ID (VPA Address)</Label>
               <Input
                 id="upiId"
-                placeholder="e.g. mdpay@okaxis"
+                placeholder="e.g. primepay@okaxis"
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs font-mono"
                 required
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-slate-850 bg-slate-950/45 p-3">
+            <div className="flex items-center justify-between rounded-lg border border-zinc-850 bg-zinc-950/45 p-3">
               <div className="flex flex-col gap-0.5">
-                <span className="text-xs font-semibold text-slate-200">Active Status</span>
-                <span className="text-[9px] text-slate-550">Users can pay to this address immediately</span>
+                <span className="text-xs font-semibold text-zinc-200">Active Status</span>
+                <span className="text-[9px] text-zinc-550">Users can pay to this address immediately</span>
               </div>
               <Switch 
                 checked={upiEnabled} 
                 onCheckedChange={setUpiEnabled}
-                className="data-[state=checked]:bg-indigo-600"
+                className="data-[state=checked]:bg-amber-600"
               />
             </div>
 
@@ -1087,14 +1087,14 @@ export default function SettingsPage() {
                 type="button"
                 variant="outline"
                 onClick={closeUpiConfigForm}
-                className="border-slate-800 text-slate-355 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-355 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs"
               >
                 {addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending ? (
                   <>
@@ -1112,13 +1112,13 @@ export default function SettingsPage() {
 
       {/* Merchant Bank Account Configuration Dialog */}
       <Dialog open={isBankConfigFormOpen} onOpenChange={(val) => !val && closeBankConfigForm()}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Building className="h-5 w-5 text-indigo-400" />
+              <Building className="h-5 w-5 text-amber-400" />
               {editingBankMethod ? 'Edit Bank Account' : 'Add Bank Account'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Configure deposit bank accounts for client transfers.
             </DialogDescription>
           </DialogHeader>
@@ -1128,10 +1128,10 @@ export default function SettingsPage() {
               <Label htmlFor="bankAccountHolder">Account Holder Name</Label>
               <Input
                 id="bankAccountHolder"
-                placeholder="e.g. MDPay Services Ltd"
+                placeholder="e.g. PrimePay Services Ltd"
                 value={bankAccountHolder}
                 onChange={(e) => setBankAccountHolder(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs"
                 required
               />
             </div>
@@ -1143,7 +1143,7 @@ export default function SettingsPage() {
                 placeholder="e.g. State Bank of India"
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs"
                 required
               />
             </div>
@@ -1155,7 +1155,7 @@ export default function SettingsPage() {
                 placeholder="e.g. 1234567890"
                 value={bankAccountNumber}
                 onChange={(e) => setBankAccountNumber(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs font-mono"
                 required
               />
             </div>
@@ -1167,20 +1167,20 @@ export default function SettingsPage() {
                 placeholder="e.g. SBIN0001234"
                 value={bankIfsc}
                 onChange={(e) => setBankIfsc(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white text-xs font-mono"
+                className="border-zinc-800 bg-zinc-950 text-white text-xs font-mono"
                 required
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-slate-850 bg-slate-950/45 p-3">
+            <div className="flex items-center justify-between rounded-lg border border-zinc-850 bg-zinc-950/45 p-3">
               <div className="flex flex-col gap-0.5">
-                <span className="text-xs font-semibold text-slate-200">Active Status</span>
-                <span className="text-[9px] text-slate-550">Users can pay to this account immediately</span>
+                <span className="text-xs font-semibold text-zinc-200">Active Status</span>
+                <span className="text-[9px] text-zinc-550">Users can pay to this account immediately</span>
               </div>
               <Switch 
                 checked={bankEnabledState} 
                 onCheckedChange={setBankEnabledState}
-                className="data-[state=checked]:bg-indigo-600"
+                className="data-[state=checked]:bg-amber-600"
               />
             </div>
 
@@ -1189,14 +1189,14 @@ export default function SettingsPage() {
                 type="button"
                 variant="outline"
                 onClick={closeBankConfigForm}
-                className="border-slate-800 text-slate-355 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-355 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs"
               >
                 {addPaymentMethodMutation.isPending || updatePaymentMethodMutation.isPending ? (
                   <>

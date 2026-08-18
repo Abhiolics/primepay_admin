@@ -195,12 +195,12 @@ export default function PlansPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white">Investment Plans</h1>
-          <p className="text-slate-400 text-sm">Configure subscription packages, set pricing structures, and manage operational products.</p>
+          <p className="text-zinc-400 text-sm">Configure subscription packages, set pricing structures, and manage operational products.</p>
         </div>
         
         <Button 
           onClick={() => setIsFormOpen(true)}
-          className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold gap-1.5 w-fit self-start md:self-auto"
+          className="bg-amber-600 hover:bg-amber-500 text-white font-semibold gap-1.5 w-fit self-start md:self-auto"
         >
           <Plus className="h-4.5 w-4.5" />
           Create Plan
@@ -209,15 +209,15 @@ export default function PlansPage() {
 
       {isLoading ? (
         <div className="flex h-60 flex-col items-center justify-center gap-4">
-          <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-          <p className="text-sm text-slate-400">Loading active subscription plans...</p>
+          <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+          <p className="text-sm text-zinc-400">Loading active subscription plans...</p>
         </div>
       ) : isError ? (
         <div className="py-20 text-center border border-dashed border-rose-500/20 rounded-xl bg-rose-500/5 text-rose-400">
           Failed to load active subscription plans: {error instanceof Error ? error.message : 'Unknown error'}
         </div>
       ) : plans.length === 0 ? (
-        <div className="py-20 text-center border border-dashed border-slate-800 rounded-xl bg-slate-900/10 text-slate-500">
+        <div className="py-20 text-center border border-dashed border-zinc-800 rounded-xl bg-zinc-900/10 text-zinc-500">
           No investment plans configured. Click &quot;Create Plan&quot; to begin product setup.
         </div>
       ) : (
@@ -227,7 +227,7 @@ export default function PlansPage() {
             return (
               <Card 
                 key={planId} 
-                className={`flex flex-col justify-between border-slate-800 bg-slate-900/30 backdrop-blur-xl shadow-lg hover:border-slate-700/80 transition-all ${
+                className={`flex flex-col justify-between border-zinc-800 bg-zinc-900/30 backdrop-blur-xl shadow-lg hover:border-zinc-700/80 transition-all ${
                   !plan.isActive && 'opacity-65'
                 }`}
               >
@@ -238,36 +238,36 @@ export default function PlansPage() {
                         Active Product
                       </Badge>
                     ) : (
-                      <Badge variant="secondary" className="bg-slate-800 text-slate-400">
+                      <Badge variant="secondary" className="bg-zinc-800 text-zinc-400">
                         Suspended
                       </Badge>
                     )}
-                    <span className="text-xs text-slate-500 font-mono">ID: {planId.slice(-6)}</span>
+                    <span className="text-xs text-zinc-500 font-mono">ID: {planId.slice(-6)}</span>
                   </div>
                   <CardTitle className="text-xl font-bold text-white mt-3">{plan.name}</CardTitle>
-                  <CardDescription className="text-slate-405 text-xs line-clamp-2 mt-1.5">
+                  <CardDescription className="text-zinc-405 text-xs line-clamp-2 mt-1.5">
                     {plan.description || 'No description provided'}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="py-2 space-y-2">
-                  <div className="flex items-baseline gap-1 bg-slate-950/45 px-3 py-2.5 rounded-lg border border-slate-850 w-full justify-center">
-                    <span className="text-slate-500 text-xs font-semibold">Price:</span>
+                  <div className="flex items-baseline gap-1 bg-zinc-950/45 px-3 py-2.5 rounded-lg border border-zinc-850 w-full justify-center">
+                    <span className="text-zinc-500 text-xs font-semibold">Price:</span>
                     <span className="text-2xl font-extrabold text-white">₹{plan.amount.toLocaleString('en-IN')}</span>
                   </div>
                   {plan.incomeOnApproval !== undefined && plan.incomeOnApproval !== null && (
-                    <div className="flex items-center justify-between bg-indigo-950/25 px-3 py-2 rounded-lg border border-indigo-900/20 text-xs text-indigo-350">
+                    <div className="flex items-center justify-between bg-amber-950/25 px-3 py-2 rounded-lg border border-amber-900/20 text-xs text-amber-350">
                       <span>Income on Approval:</span>
                       <span className="font-semibold text-white">₹{plan.incomeOnApproval.toLocaleString('en-IN')}</span>
                     </div>
                   )}
                 </CardContent>
-                <CardFooter className="flex gap-2 pt-4 border-t border-slate-850/60 mt-4">
+                <CardFooter className="flex gap-2 pt-4 border-t border-zinc-850/60 mt-4">
                   {/* Active Toggle */}
                   <Button
                     onClick={() => toggleMutation.mutate(planId)}
                     variant="outline"
                     size="sm"
-                    className="flex-1 border-slate-800 bg-slate-950/50 text-slate-300 hover:bg-slate-850 hover:text-white"
+                    className="flex-1 border-zinc-800 bg-zinc-950/50 text-zinc-300 hover:bg-zinc-850 hover:text-white"
                   >
                     {plan.isActive ? (
                       <span className="flex items-center gap-1.5 text-xs text-amber-400">
@@ -285,7 +285,7 @@ export default function PlansPage() {
                     onClick={() => handleEditClick(plan)}
                     variant="outline"
                     size="icon"
-                    className="border-slate-800 bg-slate-950/50 text-slate-350 hover:bg-slate-850 hover:text-white"
+                    className="border-zinc-800 bg-zinc-950/50 text-zinc-350 hover:bg-zinc-850 hover:text-white"
                     title="Edit Plan"
                   >
                     <Edit className="h-3.5 w-3.5" />
@@ -299,7 +299,7 @@ export default function PlansPage() {
                     }}
                     variant="outline"
                     size="icon"
-                    className="border-slate-800 bg-slate-950/50 text-rose-400 hover:bg-rose-500/10 hover:text-rose-350 hover:border-rose-500/20"
+                    className="border-zinc-800 bg-zinc-950/50 text-rose-400 hover:bg-rose-500/10 hover:text-rose-350 hover:border-rose-500/20"
                     title="Delete Plan"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -313,13 +313,13 @@ export default function PlansPage() {
 
       {/* Form Drawer Dialog */}
       <Dialog open={isFormOpen} onOpenChange={(val) => !val && resetForm()}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-md sm:max-w-md">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-md sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-indigo-400" />
+              <Sparkles className="h-5 w-5 text-amber-400" />
               {selectedPlan ? 'Update Investment Plan' : 'Create Subscription Package'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Fill details below. Users will instantly see this product listed on their storefront.
             </DialogDescription>
           </DialogHeader>
@@ -332,7 +332,7 @@ export default function PlansPage() {
                 placeholder="Gold Premium / Elite VIP"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700"
+                className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700"
                 required
               />
             </div>
@@ -346,7 +346,7 @@ export default function PlansPage() {
                   placeholder="1499"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700"
                   required
                 />
               </div>
@@ -359,7 +359,7 @@ export default function PlansPage() {
                   placeholder="0"
                   value={incomeOnApproval}
                   onChange={(e) => setIncomeOnApproval(e.target.value)}
-                  className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700"
+                  className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700"
                 />
               </div>
             </div>
@@ -371,7 +371,7 @@ export default function PlansPage() {
                 placeholder="List package features: e.g. 5 tasks limit, 2x withdrawal settle speed, exclusive priority chat support..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="border-slate-800 bg-slate-950 text-white placeholder:text-slate-700 resize-none h-24 text-xs"
+                className="border-zinc-800 bg-zinc-950 text-white placeholder:text-zinc-700 resize-none h-24 text-xs"
                 required
               />
             </div>
@@ -381,14 +381,14 @@ export default function PlansPage() {
                 type="button"
                 variant="outline"
                 onClick={resetForm}
-                className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white"
+                className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={createMutation.isPending || updateMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold"
               >
                 {createMutation.isPending || updateMutation.isPending ? (
                   <>
@@ -406,13 +406,13 @@ export default function PlansPage() {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-rose-450 font-bold">
               <AlertCircle className="h-5 w-5" />
               Delete Product Configuration?
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Deleting <strong>{selectedPlan?.name}</strong> will remove it from the system. This cannot be undone.
             </DialogDescription>
           </DialogHeader>
@@ -422,7 +422,7 @@ export default function PlansPage() {
               type="button"
               variant="outline"
               onClick={() => setIsDeleteOpen(false)}
-              className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+              className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
             >
               Cancel
             </Button>

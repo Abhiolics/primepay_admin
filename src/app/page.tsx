@@ -20,9 +20,9 @@ export default function RootPage() {
   }, [isLoading, isAuthenticated, router]);
 
   return (
-    <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-950 text-white gap-4">
-      <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-      <p className="text-sm text-slate-500 font-medium">Redirecting...</p>
+    <div className="flex h-screen w-screen flex-col items-center justify-center bg-zinc-950 text-white gap-4">
+      <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+      <p className="text-sm text-zinc-500 font-medium">Redirecting...</p>
     </div>
   );
 }

@@ -235,8 +235,8 @@ export default function WithdrawalManagementPage() {
   if (!mounted) {
     return (
       <div className="flex h-60 flex-col items-center justify-center gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-        <p className="text-sm text-slate-400">Loading UI Layout...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+        <p className="text-sm text-zinc-400">Loading UI Layout...</p>
       </div>
     );
   }
@@ -246,11 +246,11 @@ export default function WithdrawalManagementPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white">Withdrawal Outflows</h1>
-          <p className="text-slate-400 text-sm">Review, copy bank/UPI credentials, and settle payout requests submitted by users.</p>
+          <p className="text-zinc-400 text-sm">Review, copy bank/UPI credentials, and settle payout requests submitted by users.</p>
         </div>
         <Button
           onClick={() => setIsCreateOpen(true)}
-          className="bg-indigo-600 hover:bg-indigo-550 text-white font-semibold text-xs flex items-center gap-2 h-9 px-4 shrink-0"
+          className="bg-amber-600 hover:bg-amber-550 text-white font-semibold text-xs flex items-center gap-2 h-9 px-4 shrink-0"
         >
           <Plus className="h-4 w-4" />
           Create Payout
@@ -258,40 +258,40 @@ export default function WithdrawalManagementPage() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="border-slate-800 bg-slate-900 text-slate-400">
-          <TabsTrigger value="all" className="data-[state=active]:bg-indigo-650 data-[state=active]:text-white">All Payouts</TabsTrigger>
+        <TabsList className="border-zinc-800 bg-zinc-900 text-zinc-400">
+          <TabsTrigger value="all" className="data-[state=active]:bg-amber-650 data-[state=active]:text-white">All Payouts</TabsTrigger>
           <TabsTrigger value="pending" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">Pending Settle</TabsTrigger>
           <TabsTrigger value="approved" className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white">Paid</TabsTrigger>
           <TabsTrigger value="rejected" className="data-[state=active]:bg-rose-650 data-[state=active]:text-white">Declined</TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="mt-6">
-          <Card className="border-slate-800 bg-slate-900/40 backdrop-blur-xl shadow-lg">
+          <Card className="border-zinc-800 bg-zinc-900/40 backdrop-blur-xl shadow-lg">
             <CardContent className="p-0">
               {isLoading ? (
                 <div className="flex h-60 flex-col items-center justify-center gap-4">
-                  <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-                  <p className="text-sm text-slate-400">Loading payout queue...</p>
+                  <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+                  <p className="text-sm text-zinc-400">Loading payout queue...</p>
                 </div>
               ) : isError ? (
                 <div className="py-20 text-center text-rose-400 text-sm">
                   Failed to load withdrawals: {error instanceof Error ? error.message : 'Unknown error'}
                 </div>
               ) : getFilteredWithdrawals().length === 0 ? (
-                <div className="py-20 text-center text-slate-500 text-sm">
+                <div className="py-20 text-center text-zinc-500 text-sm">
                   No withdrawal requests found in this category.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <Table>
-                    <TableHeader className="border-slate-800 bg-slate-950/45">
-                      <TableRow className="border-slate-850 hover:bg-transparent">
-                        <TableHead className="text-slate-400 font-semibold py-3.5">User Details</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5">Bank Payout Info</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5">UPI Info</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Amount</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-center">Status</TableHead>
-                        <TableHead className="text-slate-400 font-semibold py-3.5 text-right">Actions</TableHead>
+                    <TableHeader className="border-zinc-800 bg-zinc-950/45">
+                      <TableRow className="border-zinc-850 hover:bg-transparent">
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">User Details</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">Bank Payout Info</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5">UPI Info</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Amount</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-center">Status</TableHead>
+                        <TableHead className="text-zinc-400 font-semibold py-3.5 text-right">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -303,25 +303,25 @@ export default function WithdrawalManagementPage() {
                         const hasUpi = w.bankDetails?.upiId;
 
                         return (
-                          <TableRow key={withdrawalId} className="border-slate-850 hover:bg-slate-900/20 transition-colors">
+                          <TableRow key={withdrawalId} className="border-zinc-850 hover:bg-zinc-900/20 transition-colors">
                             <TableCell className="font-medium">
                               <div className="flex flex-col">
-                                <span className="text-sm font-semibold text-slate-200">{userName}</span>
-                                <span className="text-[11px] text-slate-500 mt-0.5">{userEmail}</span>
+                                <span className="text-sm font-semibold text-zinc-200">{userName}</span>
+                                <span className="text-[11px] text-zinc-500 mt-0.5">{userEmail}</span>
                               </div>
                             </TableCell>
                             <TableCell>
                               {hasBank ? (
-                                <div className="space-y-1 text-xs text-slate-350">
+                                <div className="space-y-1 text-xs text-zinc-350">
                                   <div className="flex items-center gap-1.5">
-                                    <Building className="h-3 w-3 text-slate-500 shrink-0" />
-                                    <span className="font-semibold text-slate-200">{w.bankDetails.bankName}</span>
+                                    <Building className="h-3 w-3 text-zinc-500 shrink-0" />
+                                    <span className="font-semibold text-zinc-200">{w.bankDetails.bankName}</span>
                                   </div>
                                   <div className="flex items-center gap-1.5 font-mono text-[11px]">
                                     <span>Acc: {w.bankDetails.accountNumber}</span>
                                     <button 
                                       onClick={() => copyToClipboard(w.bankDetails.accountNumber, 'Account Number')}
-                                      className="text-slate-500 hover:text-indigo-400"
+                                      className="text-zinc-500 hover:text-amber-400"
                                     >
                                       <Copy className="h-3 w-3" />
                                     </button>
@@ -330,30 +330,30 @@ export default function WithdrawalManagementPage() {
                                     <span>IFSC: {w.bankDetails.ifscCode}</span>
                                     <button 
                                       onClick={() => copyToClipboard(w.bankDetails.ifscCode, 'IFSC Code')}
-                                      className="text-slate-500 hover:text-indigo-400"
+                                      className="text-zinc-500 hover:text-amber-400"
                                     >
                                       <Copy className="h-3 w-3" />
                                     </button>
                                   </div>
                                 </div>
                               ) : (
-                                <span className="text-slate-650 text-xs italic">No Bank Account Details</span>
+                                <span className="text-zinc-650 text-xs italic">No Bank Account Details</span>
                               )}
                             </TableCell>
                             <TableCell>
                               {hasUpi ? (
-                                <div className="flex items-center gap-1.5 font-mono text-xs text-slate-300 bg-slate-950/45 px-2.5 py-1.5 rounded-lg border border-slate-850/50 w-fit">
-                                  <CreditCard className="h-3.5 w-3.5 text-indigo-450 shrink-0" />
+                                <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-300 bg-zinc-950/45 px-2.5 py-1.5 rounded-lg border border-zinc-850/50 w-fit">
+                                  <CreditCard className="h-3.5 w-3.5 text-amber-450 shrink-0" />
                                   <span>{w.bankDetails.upiId}</span>
                                   <button 
                                     onClick={() => copyToClipboard(w.bankDetails.upiId, 'UPI ID')}
-                                    className="text-slate-500 hover:text-indigo-400 ml-1"
+                                    className="text-zinc-500 hover:text-amber-400 ml-1"
                                   >
                                     <Copy className="h-3 w-3" />
                                   </button>
                                 </div>
                               ) : (
-                                <span className="text-slate-650 text-xs italic">No UPI ID Configured</span>
+                                <span className="text-zinc-650 text-xs italic">No UPI ID Configured</span>
                               )}
                             </TableCell>
                             <TableCell className="text-right font-bold text-white text-sm">
@@ -389,7 +389,7 @@ export default function WithdrawalManagementPage() {
                                     </Button>
                                   </>
                                 ) : (
-                                  <span className="text-slate-600 text-xs">-</span>
+                                  <span className="text-zinc-600 text-xs">-</span>
                                 )}
                               </div>
                             </TableCell>
@@ -407,36 +407,36 @@ export default function WithdrawalManagementPage() {
 
       {/* Payout Approve Confirmation Dialog */}
       <Dialog open={isApproveOpen} onOpenChange={setIsApproveOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-emerald-400 font-bold">
               <CheckCircle className="h-5 w-5" />
               Settle Withdrawal Payout?
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Confirm that you have transferred <strong>₹{selectedWithdrawal?.amount?.toLocaleString('en-IN')}</strong> to the user&apos;s credentials.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="bg-slate-950/50 border border-slate-850 rounded-lg p-3.5 text-xs space-y-1.5 font-mono">
+          <div className="bg-zinc-950/50 border border-zinc-850 rounded-lg p-3.5 text-xs space-y-1.5 font-mono">
             <div className="flex justify-between">
-              <span className="text-slate-500">Recipient:</span>
-              <span className="text-slate-200 font-bold">{selectedWithdrawal?.user?.fullName}</span>
+              <span className="text-zinc-500">Recipient:</span>
+              <span className="text-zinc-200 font-bold">{selectedWithdrawal?.user?.fullName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Amount:</span>
+              <span className="text-zinc-500">Amount:</span>
               <span className="text-emerald-400 font-extrabold">₹{selectedWithdrawal?.amount?.toLocaleString('en-IN')}</span>
             </div>
             {selectedWithdrawal?.bankDetails?.upiId && (
               <div className="flex justify-between">
-                <span className="text-slate-500">UPI Payout:</span>
-                <span className="text-slate-300 font-semibold">{selectedWithdrawal?.bankDetails?.upiId}</span>
+                <span className="text-zinc-500">UPI Payout:</span>
+                <span className="text-zinc-300 font-semibold">{selectedWithdrawal?.bankDetails?.upiId}</span>
               </div>
             )}
             {selectedWithdrawal?.bankDetails?.accountNumber && (
               <div className="flex justify-between">
-                <span className="text-slate-500">Bank Number:</span>
-                <span className="text-slate-300 font-semibold">{selectedWithdrawal?.bankDetails?.accountNumber}</span>
+                <span className="text-zinc-500">Bank Number:</span>
+                <span className="text-zinc-300 font-semibold">{selectedWithdrawal?.bankDetails?.accountNumber}</span>
               </div>
             )}
           </div>
@@ -446,7 +446,7 @@ export default function WithdrawalManagementPage() {
               type="button"
               variant="outline"
               onClick={() => setIsApproveOpen(false)}
-              className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+              className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
             >
               Cancel
             </Button>
@@ -471,13 +471,13 @@ export default function WithdrawalManagementPage() {
 
       {/* Payout Decline Confirmation Dialog */}
       <Dialog open={isRejectOpen} onOpenChange={setIsRejectOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-sm">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-rose-450 font-bold">
               <XCircle className="h-5 w-5" />
               Decline Withdrawal?
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Confirming this action will cancel the payout request. The balance will be refunded back to the user&apos;s ledger.
             </DialogDescription>
           </DialogHeader>
@@ -487,7 +487,7 @@ export default function WithdrawalManagementPage() {
               type="button"
               variant="outline"
               onClick={() => setIsRejectOpen(false)}
-              className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+              className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
             >
               Cancel
             </Button>
@@ -512,13 +512,13 @@ export default function WithdrawalManagementPage() {
 
       {/* Create Withdrawal Dialog */}
       <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-        <DialogContent className="border-slate-800 bg-slate-900 text-white max-w-md sm:max-w-md">
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-white max-w-md sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-indigo-400 font-bold">
+            <DialogTitle className="flex items-center gap-2 text-amber-400 font-bold">
               <Plus className="h-5 w-5" />
               Create Payout Request
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-xs">
+            <DialogDescription className="text-zinc-400 text-xs">
               Simulate or initiate a user withdrawal request. Note: this uses the logged in user&apos;s wallet balance.
             </DialogDescription>
           </DialogHeader>
@@ -531,7 +531,7 @@ export default function WithdrawalManagementPage() {
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="border-slate-850 bg-slate-950 text-white text-xs"
+                className="border-zinc-850 bg-zinc-950 text-white text-xs"
                 required
               />
             </div>
@@ -542,7 +542,7 @@ export default function WithdrawalManagementPage() {
                 id="createHolder"
                 value={accountHolderName}
                 onChange={(e) => setAccountHolderName(e.target.value)}
-                className="border-slate-850 bg-slate-950 text-white text-xs"
+                className="border-zinc-850 bg-zinc-950 text-white text-xs"
                 required
               />
             </div>
@@ -554,7 +554,7 @@ export default function WithdrawalManagementPage() {
                   id="createBank"
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
-                  className="border-slate-850 bg-slate-950 text-white text-xs"
+                  className="border-zinc-850 bg-zinc-950 text-white text-xs"
                   required
                 />
               </div>
@@ -564,7 +564,7 @@ export default function WithdrawalManagementPage() {
                   id="createNumber"
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
-                  className="border-slate-850 bg-slate-950 text-white text-xs"
+                  className="border-zinc-850 bg-zinc-950 text-white text-xs"
                   required
                 />
               </div>
@@ -577,7 +577,7 @@ export default function WithdrawalManagementPage() {
                   id="createIfsc"
                   value={ifscCode}
                   onChange={(e) => setIfscCode(e.target.value)}
-                  className="border-slate-850 bg-slate-950 text-white text-xs font-mono"
+                  className="border-zinc-850 bg-zinc-950 text-white text-xs font-mono"
                   required
                 />
               </div>
@@ -587,7 +587,7 @@ export default function WithdrawalManagementPage() {
                   id="createUpi"
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
-                  className="border-slate-850 bg-slate-950 text-white text-xs font-mono"
+                  className="border-zinc-850 bg-zinc-950 text-white text-xs font-mono"
                   required
                 />
               </div>
@@ -598,14 +598,14 @@ export default function WithdrawalManagementPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setIsCreateOpen(false)}
-                className="border-slate-800 text-slate-350 hover:bg-slate-850 hover:text-white text-xs"
+                className="border-zinc-800 text-zinc-350 hover:bg-zinc-850 hover:text-white text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={createWithdrawalMutation.isPending}
-                className="bg-indigo-650 hover:bg-indigo-550 text-white font-semibold text-xs"
+                className="bg-amber-650 hover:bg-amber-550 text-white font-semibold text-xs"
               >
                 {createWithdrawalMutation.isPending ? (
                   <>

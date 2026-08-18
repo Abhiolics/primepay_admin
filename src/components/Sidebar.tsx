@@ -80,14 +80,14 @@ export default function Sidebar({ className, activeTab, setActiveTab }: SidebarP
   ];
 
   return (
-    <aside className={cn("fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-slate-800 bg-slate-900/60 backdrop-blur-xl transition-all duration-300", className)}>
+    <aside className={cn("fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-zinc-800 bg-zinc-900/60 backdrop-blur-xl transition-all duration-300", className)}>
       {/* Brand Header */}
-      <div className="flex h-16 items-center justify-between px-6 border-b border-slate-800">
+      <div className="flex h-16 items-center justify-between px-6 border-b border-zinc-800">
         <button onClick={() => setActiveTab('dashboard')} className="flex items-center gap-2 cursor-pointer bg-transparent border-none p-0 text-left">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]">
             <Sparkles className="h-5 w-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-white">MDPay Admin</span>
+          <span className="text-lg font-bold tracking-tight text-white">PrimePay Admin</span>
         </button>
       </div>
 
@@ -102,11 +102,11 @@ export default function Sidebar({ className, activeTab, setActiveTab }: SidebarP
               className={cn(
                 "w-full group flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer border-none text-left",
                 isActive 
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" 
-                  : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
+                  ? "bg-amber-600 text-white shadow-md shadow-amber-600/10" 
+                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-white"
               )}
             >
-              <item.icon className={cn("h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:scale-110", isActive ? "text-white" : "text-slate-500 group-hover:text-slate-300")} />
+              <item.icon className={cn("h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:scale-110", isActive ? "text-white" : "text-zinc-500 group-hover:text-zinc-300")} />
               <span>{item.title}</span>
             </button>
           );
@@ -114,10 +114,10 @@ export default function Sidebar({ className, activeTab, setActiveTab }: SidebarP
       </nav>
 
 
-      <div className="border-t border-slate-800 p-4 space-y-2">
+      <div className="border-t border-zinc-800 p-4 space-y-2">
         <button
           onClick={() => logout()}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-800/40 px-4 py-2.5 text-sm font-medium text-slate-400 border border-slate-800/50 hover:bg-rose-500/10 hover:text-rose-400 hover:border-rose-500/20 transition-all duration-200 cursor-pointer"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-800/40 px-4 py-2.5 text-sm font-medium text-zinc-400 border border-zinc-800/50 hover:bg-rose-500/10 hover:text-rose-400 hover:border-rose-500/20 transition-all duration-200 cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
           Sign Out

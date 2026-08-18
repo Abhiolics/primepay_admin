@@ -52,9 +52,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (isLoading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-950 text-white gap-4">
-        <Loader2 className="h-10 w-10 animate-spin text-indigo-500" />
-        <p className="text-sm text-slate-400 font-medium animate-pulse">Checking credentials...</p>
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-zinc-950 text-white gap-4">
+        <Loader2 className="h-10 w-10 animate-spin text-amber-500" />
+        <p className="text-sm text-zinc-400 font-medium animate-pulse">Checking credentials...</p>
       </div>
     );
   }
@@ -65,7 +65,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <TabContext.Provider value={{ activeTab, setActiveTab: handleTabChange }}>
-      <div className="h-full min-h-screen bg-slate-950 text-white">
+      <div className="h-full min-h-screen bg-zinc-950 text-white">
         {/* Sidebar gets tab state directly */}
         <Sidebar activeTab={activeTab} setActiveTab={handleTabChange} />
 

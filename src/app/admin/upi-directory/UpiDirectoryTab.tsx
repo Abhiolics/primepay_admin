@@ -78,10 +78,10 @@ export default function UpiDirectoryTab() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-3xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
-            <Wallet className="h-8 w-8 text-indigo-400" />
+            <Wallet className="h-8 w-8 text-amber-400" />
             Global UPI Directory
           </h1>
-          <p className="text-slate-400 text-sm">
+          <p className="text-zinc-400 text-sm">
             Monitor and audit all UPI virtual payment addresses (VPAs) registered across platform client wallets.
           </p>
         </div>
@@ -90,7 +90,7 @@ export default function UpiDirectoryTab() {
           variant="outline"
           onClick={() => refetch()}
           disabled={isLoading}
-          className="border-slate-800 bg-slate-900/50 text-slate-300 hover:bg-slate-850 hover:text-white font-semibold gap-2 w-fit self-start md:self-auto"
+          className="border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:bg-zinc-850 hover:text-white font-semibold gap-2 w-fit self-start md:self-auto"
         >
           <RefreshCw className={`h-4.5 w-4.5 ${isLoading ? 'animate-spin' : ''}`} />
           Refresh Registry
@@ -98,32 +98,32 @@ export default function UpiDirectoryTab() {
       </div>
 
       {/* Filter and Table container */}
-      <Card className="border-slate-800 bg-slate-900/30 backdrop-blur-xl shadow-xl">
-        <CardHeader className="border-b border-slate-800 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <Card className="border-zinc-800 bg-zinc-900/30 backdrop-blur-xl shadow-xl">
+        <CardHeader className="border-b border-zinc-800 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <CardTitle className="text-lg font-bold text-white">Payment Addresses Directory</CardTitle>
-            <CardDescription className="text-xs text-slate-400">
+            <CardDescription className="text-xs text-zinc-400">
               Registered UPI virtual addresses mapped to user profile accounts.
             </CardDescription>
           </div>
 
           {/* Search bar */}
           <div className="relative w-full md:w-72">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
             <input
               type="text"
               placeholder="Search VPA, owner, email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-slate-950/60 border border-slate-850 rounded-lg text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-550 transition-colors"
+              className="w-full pl-9 pr-4 py-2 bg-zinc-950/60 border border-zinc-850 rounded-lg text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-550 transition-colors"
             />
           </div>
         </CardHeader>
         <CardContent className="p-0">
           {isLoading ? (
             <div className="flex h-60 flex-col items-center justify-center gap-4">
-              <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-              <p className="text-sm text-slate-400">Loading payment addresses...</p>
+              <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+              <p className="text-sm text-zinc-400">Loading payment addresses...</p>
             </div>
           ) : isError ? (
             <div className="flex h-60 flex-col items-center justify-center gap-2 text-rose-400 p-6 text-center">
@@ -132,19 +132,19 @@ export default function UpiDirectoryTab() {
               <p className="text-xs text-rose-500/80">{error instanceof Error ? error.message : 'Unknown error'}</p>
             </div>
           ) : filteredUpis.length === 0 ? (
-            <div className="py-20 text-center text-slate-500 text-sm italic">
+            <div className="py-20 text-center text-zinc-500 text-sm italic">
               {searchTerm ? 'No matching UPI records found.' : 'No registered UPI handles on the platform.'}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
-                <TableHeader className="bg-slate-950/20 border-b border-slate-800">
-                  <TableRow className="border-slate-850 hover:bg-transparent">
-                    <TableHead className="text-slate-400 font-semibold text-xs py-3.5 pl-6">Owner Name</TableHead>
-                    <TableHead className="text-slate-400 font-semibold text-xs py-3.5">UPI ID / VPA</TableHead>
-                    <TableHead className="text-slate-400 font-semibold text-xs py-3.5">Owner User Account</TableHead>
-                    <TableHead className="text-slate-400 font-semibold text-xs py-3.5">Priority</TableHead>
-                    <TableHead className="text-slate-400 font-semibold text-xs py-3.5 pr-6 text-right">Created At</TableHead>
+                <TableHeader className="bg-zinc-950/20 border-b border-zinc-800">
+                  <TableRow className="border-zinc-850 hover:bg-transparent">
+                    <TableHead className="text-zinc-400 font-semibold text-xs py-3.5 pl-6">Owner Name</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold text-xs py-3.5">UPI ID / VPA</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold text-xs py-3.5">Owner User Account</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold text-xs py-3.5">Priority</TableHead>
+                    <TableHead className="text-zinc-400 font-semibold text-xs py-3.5 pr-6 text-right">Created At</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -154,19 +154,19 @@ export default function UpiDirectoryTab() {
                     const userFullName = upi.userId?.fullName || upi.user?.fullName || 'Client User';
 
                     return (
-                      <TableRow key={upiIdVal} className="border-slate-850 hover:bg-slate-850/20">
+                      <TableRow key={upiIdVal} className="border-zinc-850 hover:bg-zinc-850/20">
                         <TableCell className="py-3.5 pl-6">
                           <div className="font-semibold text-white text-sm flex items-center gap-1.5">
-                            <UserCheck className="h-3.5 w-3.5 text-slate-500" />
+                            <UserCheck className="h-3.5 w-3.5 text-zinc-500" />
                             {upi.accountHolderName || 'N/A'}
                           </div>
                         </TableCell>
-                        <TableCell className="py-3.5 font-mono text-indigo-400 text-sm font-semibold">
+                        <TableCell className="py-3.5 font-mono text-amber-400 text-sm font-semibold">
                           {upi.upiId}
                         </TableCell>
                         <TableCell className="py-3.5">
                           <div className="text-white text-xs font-semibold">{userFullName}</div>
-                          <div className="text-slate-500 text-xs">{userEmail}</div>
+                          <div className="text-zinc-500 text-xs">{userEmail}</div>
                         </TableCell>
                         <TableCell className="py-3.5">
                           {upi.isPrimary ? (
@@ -174,12 +174,12 @@ export default function UpiDirectoryTab() {
                               Primary
                             </Badge>
                           ) : (
-                            <Badge variant="secondary" className="bg-slate-800 text-slate-400 text-[10px] px-2 py-0.5">
+                            <Badge variant="secondary" className="bg-zinc-800 text-zinc-400 text-[10px] px-2 py-0.5">
                               Secondary
                             </Badge>
                           )}
                         </TableCell>
-                        <TableCell className="py-3.5 pr-6 text-right text-xs text-slate-500 font-mono">
+                        <TableCell className="py-3.5 pr-6 text-right text-xs text-zinc-500 font-mono">
                           {upi.createdAt ? new Date(upi.createdAt).toLocaleString('en-IN') : 'Just now'}
                         </TableCell>
                       </TableRow>
